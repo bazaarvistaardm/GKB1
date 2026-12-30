@@ -47,9 +47,13 @@ export function Products() {
         .gkb-entered .gkb-node { animation: gkb-enter .85s cubic-bezier(.22,1,.36,1) backwards; }
         .gkb-ring { animation: gkb-orbit 24s linear infinite; }
         @keyframes gkb-counter { to { transform: rotate(-360deg); } }
+        @keyframes gkb-ellipse-wheel { from { transform:scaleY(.6666667) rotate(0deg); } to { transform:scaleY(.6666667) rotate(360deg); } }
+        @keyframes gkb-ellipse-upright { from { transform:rotate(0deg) scaleY(1.5); } to { transform:rotate(-360deg) scaleY(1.5); } }
+        @media (min-width:900px) { .gkb-product-wheel { position:absolute; inset:auto; top:50%; left:0; width:100%; height:auto; aspect-ratio:1; translate:0 -50%; transform:scaleY(.6666667); } .gkb-upright { transform:scaleY(1.5); } }
         @media (min-width:900px) and (prefers-reduced-motion:no-preference) {
           .gkb-wheel { animation:gkb-orbit 36s linear infinite; transform-origin:center; will-change:transform; }
-          .gkb-upright { animation:gkb-counter 36s linear infinite; will-change:transform; }
+          .gkb-product-wheel { animation:gkb-ellipse-wheel 36s linear infinite; }
+          .gkb-upright { animation:gkb-ellipse-upright 36s linear infinite; will-change:transform; }
           .gkb-orbit-stage:has(.gkb-node:hover,.gkb-node:focus-visible) :is(.gkb-wheel,.gkb-upright) { animation-play-state:paused; }
         }
         .gkb-beam { animation: gkb-pulse 1s linear infinite; }
@@ -59,7 +63,7 @@ export function Products() {
         <div className="label justify-center text-[#a8d8bd]">The GKB Capital ecosystem</div>
         <h2 className="mb-3">One vision. Endless possibilities.</h2>
         <p className="mx-auto text-[#b9d8ca]">Explore your financial universe. Select a solution to discover more.</p>
-        <div className={"gkb-orbit-stage relative mx-auto mt-8 max-w-[820px] min-[900px]:aspect-square " + (entered ? "gkb-entered" : "")}>
+        <div className={"gkb-orbit-stage relative mx-auto mt-8 max-w-[1100px] min-[900px]:aspect-[1.5] " + (entered ? "gkb-entered" : "")}>
           <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full hidden min-[900px]:block pointer-events-none">
             <ellipse cx="50" cy="50" rx="36" ry="36" fill="none" stroke="#d7b96b" strokeOpacity=".24" strokeWidth=".13"/>
             <ellipse cx="50" cy="50" rx="27" ry="27" fill="none" stroke="#d7b96b" strokeOpacity=".18" strokeWidth=".12" strokeDasharray=".4 1"/>
@@ -71,7 +75,7 @@ export function Products() {
               <span className="text-[#f3d38b] text-4xl font-extrabold tracking-tight">GKB</span><span className="text-xs tracking-[.35em]">CAPITAL</span>
             </div>
           </div>
-          <div className="gkb-wheel grid grid-cols-2 sm:grid-cols-3 gap-4 min-[900px]:absolute min-[900px]:inset-0 min-[900px]:block">
+          <div className="gkb-wheel gkb-product-wheel grid grid-cols-2 sm:grid-cols-3 gap-4 min-[900px]:block">
             {guides.map((g,i)=>(
               <a key={g.slug} data-orbit-node={i} href={url(g)} onMouseEnter={()=>setActive(i)} onMouseLeave={()=>setActive(null)} onFocus={()=>setActive(i)} onBlur={()=>setActive(null)}
                 style={{"--entry-x":i%2===0?"60px":"-60px", "--node-x":points[i].x+"%", "--node-y":points[i].y+"%", animationDelay:i*65+"ms"} as React.CSSProperties}

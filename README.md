@@ -1,7 +1,12 @@
 # GKB Capital
 
-Responsive static site. Run `python3 -m http.server 8000` in this directory or open index.html locally. No build or API credentials required.
+React 19, TypeScript, Tailwind CSS 4, Vite and Lucide React. Use Node 22.12+ and npm.
 
-The calculators run locally. Investor accounts, KYC, the learning centre, blog, app stores and disclosure pages use external links from gkbcapital.in. Keep these destinations available when migrating domains. Confirm registration details, disclosures and partner URLs with the business before publishing.
+- Run `npm ci` and `npm run dev` for development.
+- Edit the components in `src/`. The HTML shell only mounts React.
+- Run `npm run build` to type-check and generate `dist/`. Use `npm run preview` to inspect it.
+- Before committing, run `npm run refresh` to regenerate the root preview entry and hashed bundles under `build/`. These are generated files. Deploy only `dist/` for production.
 
-Manrope is distributed under the SIL Open Font License (OFL.txt).
+Calculations run locally. Login, KYC, the learning centre, blog, app stores and disclosure pages link to external services. Confirm registration details, disclosures and partner URLs before publishing.
+
+Manrope is covered by OFL.txt.

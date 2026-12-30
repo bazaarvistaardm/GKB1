@@ -1,0 +1,92 @@
+@import "tailwindcss" source("./");
+@theme {
+  --color-pine: #007953;
+  --color-line: #dce9e4;
+  --animate-rise: rise 0.9s ease-out;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 18px;
+    }
+  }
+}
+@font-face {
+  font-family: Manrope;
+  src: url("./manrope.woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@layer base {
+  html {
+    @apply scroll-smooth scroll-pt-[88px];
+  }
+  body {
+    @apply text-[#092f28] font-[550] leading-[1.65];
+    font-family: Manrope, sans-serif;
+  }
+  a,
+  button {
+    @apply inline-flex items-center gap-[9px] cursor-pointer transition-all duration-[230ms] hover:text-pine;
+  }
+  svg {
+    @apply shrink-0;
+  }
+  p {
+    @apply text-[#506760] text-[17px] max-w-[540px];
+  }
+  small {
+    @apply block font-[550] text-[smaller];
+  }
+  h2 {
+    @apply text-[clamp(30px,3.3vw,52px)] tracking-[-.055em] leading-[1.17] mt-3 mb-8 font-bold;
+  }
+  h3 {
+    @apply text-2xl leading-[1.65] tracking-[-.04em] my-4 font-bold;
+  }
+}
+@layer components {
+  .wrap {
+    @apply w-[min(88%,1280px)] mx-auto max-[1101px]:w-[92%];
+  }
+  .section-pad {
+    @apply py-[86px] max-[741px]:py-[52px];
+  }
+  .split {
+    @apply grid items-center grid-cols-2 gap-[7%] max-[741px]:grid-cols-1 max-[741px]:gap-8 [&_p]:mb-6;
+  }
+  .label {
+    @apply flex items-center gap-2 text-pine font-[750] text-[12px] uppercase tracking-[.16em] before:w-[26px] before:h-0.5 before:bg-current;
+  }
+  .primary,
+  .secondary {
+    @apply rounded-xl py-4 px-6 text-[15px] font-[750] justify-center leading-normal max-[971px]:p-3.5 max-[971px]:text-[14px];
+  }
+  .primary {
+    @apply bg-pine text-white shadow-[0_6px_16px_#006b4915] hover:bg-[#00593e] hover:text-white hover:-translate-y-0.5;
+  }
+  .secondary {
+    @apply border border-[#99bcb0] bg-white/60 hover:bg-white hover:border-pine;
+  }
+  .tile-icon {
+    @apply size-12 bg-[#e8f8ef] text-pine p-[11px] rounded-[14px];
+  }
+  .shortcuts > * {
+    @apply w-1/4 px-[2.2%] gap-3.5 text-left font-extrabold border-l border-line first:border-0 max-[1101px]:gap-2 max-[1101px]:px-[1.5%] max-[971px]:w-1/2 max-[971px]:px-[4%] max-[971px]:nth-3:border-0 max-[741px]:text-[13px] max-[741px]:px-[3%] max-[741px]:gap-1.5;
+  }
+  .shortcuts small {
+    @apply text-[#62756f] text-[13px] max-[741px]:text-[10px];
+  }
+  .shortcuts .tile-icon {
+    @apply max-[741px]:size-8 max-[741px]:p-1.5 max-[741px]:rounded-[9px] max-[366px]:hidden;
+  }
+  .shortcuts svg:last-child {
+    @apply ml-auto text-[#488071] max-[741px]:hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

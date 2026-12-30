@@ -56,6 +56,26 @@ export function Products() {
           .gkb-upright { animation:gkb-ellipse-upright 36s linear infinite; will-change:transform; }
           .gkb-orbit-stage:has(.gkb-node:hover,.gkb-node:focus-visible) :is(.gkb-wheel,.gkb-upright) { animation-play-state:paused; }
         }
+        @media (max-width:899px) {
+          #products .gkb-orbit-stage { width:100%; max-width:640px; aspect-ratio:1.5; container-type:inline-size; margin-block:24px; }
+          #products .gkb-orbit-stage > svg { display:block; }
+          #products .gkb-core { position:absolute; left:50%; top:50%; translate:-50% -50%; width:20cqw; height:20cqw; margin:0; }
+          #products .gkb-core > .gkb-ring { inset:-1.2cqw; }
+          #products .gkb-core span:first-child { font-size:5cqw; }
+          #products .gkb-core span:last-child { font-size:2cqw; }
+          #products .gkb-product-wheel { display:block; position:absolute; inset:auto; top:50%; left:0; width:100%; height:auto; aspect-ratio:1; translate:0 -50%; transform:scaleY(.6666667); }
+          #products .gkb-node { position:absolute; left:var(--node-x); top:var(--node-y); translate:-50% -50%; width:19cqw; min-height:0; padding:0; }
+          #products .gkb-upright { transform:scaleY(1.5); gap:1cqw; width:100%; }
+          #products .gkb-planet { width:10cqw; height:10cqw; padding:0.7cqw; }
+          #products .gkb-node span { font-size:clamp(7px,2.15cqw,12px); line-height:1.1; overflow-wrap:normal; }
+          #products .gkb-node span svg { width:1.8cqw; height:1.8cqw; }
+        }
+        @media (max-width:899px) and (prefers-reduced-motion:no-preference) {
+          #products .gkb-wheel { animation:gkb-orbit 36s linear infinite; transform-origin:center; }
+          #products .gkb-product-wheel { animation:gkb-ellipse-wheel 36s linear infinite; }
+          #products .gkb-upright { animation:gkb-ellipse-upright 36s linear infinite; }
+          #products .gkb-orbit-stage:has(.gkb-node:focus-visible) :is(.gkb-wheel,.gkb-upright) { animation-play-state:paused; }
+        }
         .gkb-beam { animation: gkb-pulse 1s linear infinite; }
         @media (prefers-reduced-motion: reduce) { .gkb-planet,.gkb-node,.gkb-ring,.gkb-beam { animation:none!important; } }
       `}</style>
@@ -69,7 +89,7 @@ export function Products() {
             <ellipse cx="50" cy="50" rx="27" ry="27" fill="none" stroke="#d7b96b" strokeOpacity=".18" strokeWidth=".12" strokeDasharray=".4 1"/>
             <g className="gkb-wheel" style={{transformBox:"view-box"}}>{points.map((p,i)=><line key={i} data-orbit-line={i} x1="50" y1="50" x2={p.x} y2={p.y} stroke={active===i?"#f6d889":"#a6d6bd"} strokeOpacity={active===i?1:.17} strokeWidth={active===i?.28:.12} strokeDasharray={active===i?"1 1":undefined} className={active===i?"gkb-beam":""}/>)}</g>
           </svg>
-          <div className="relative mx-auto mb-8 size-[170px] min-[900px]:absolute min-[900px]:left-1/2 min-[900px]:top-1/2 min-[900px]:-translate-x-1/2 min-[900px]:-translate-y-1/2 min-[900px]:size-[210px]">
+          <div className="gkb-core relative mx-auto mb-8 size-[170px] min-[900px]:absolute min-[900px]:left-1/2 min-[900px]:top-1/2 min-[900px]:-translate-x-1/2 min-[900px]:-translate-y-1/2 min-[900px]:size-[210px]">
             <div className="gkb-ring absolute -inset-3 rounded-full border border-dashed border-[#d6b86b]/60"/>
             <div className="absolute inset-0 rounded-full border border-[#d6b86b]/50 bg-[radial-gradient(circle_at_32%_24%,#5aa983,#126044_40%,#05281e_78%)] shadow-[0_0_65px_#4ac78b35,inset_-15px_-18px_35px_#001c15] flex flex-col items-center justify-center">
               <span className="text-[#f3d38b] text-4xl font-extrabold tracking-tight">GKB</span><span className="text-xs tracking-[.35em]">CAPITAL</span>

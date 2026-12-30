@@ -48,16 +48,16 @@ export function About() {
           team about your timeline, how much risk you can take and when you’ll
           need access to your money.
         </p>
-        <div className="mb-6 border-l-2 border-[#b5d9c6] pl-5"><strong className="block text-5xl text-[#087e5a] tracking-tight">2010</strong><span className="text-sm text-[#52675e]">Where our journey began · Lucknow</span></div>
+        <div className="mb-6 border-l-2 border-[#b5d3e8] pl-5"><strong className="block text-5xl text-[#24648f] tracking-tight">2010</strong><span className="text-sm text-[#526575]">Where our journey began · Lucknow</span></div>
         <a href="#contact" className="primary">
           Talk to our team <ArrowDown size={20} strokeWidth={1.8} />
         </a>
       </div>
       <div className="relative text-center py-6 [&_a]:font-extrabold">
         <div className="relative mx-auto h-[340px] max-w-[460px] isolate">
-<div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,#b6e3ce_0%,#eaf7ef_42%,transparent_72%)]"/>
+<div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,#b6d9ef_0%,#eaf3f9_42%,transparent_72%)]"/>
 <div className="gkb-app-orbit absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-[260px] rounded-full border border-[#c4a55b]/40"><div className="gkb-app-coin absolute -top-5 left-1/2 size-14 rounded-full border-4 border-[#e9cc83] bg-gradient-to-br from-[#fff1ba] to-[#a67a2e] shadow-lg grid place-items-center text-2xl font-bold text-[#76521b]">₹</div><div className="gkb-app-coin absolute bottom-2 left-0 size-12 rounded-full border-4 border-[#e9cc83] bg-gradient-to-br from-[#fff1ba] to-[#a67a2e] shadow-lg grid place-items-center text-xl font-bold text-[#76521b]">₹</div></div>
-<div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"><div className="gkb-phone w-[158px] h-[300px] rounded-[29px] border-[6px] border-[#123b30] bg-white shadow-[15px_25px_45px_#164c3a45] overflow-hidden text-left"><div className="bg-[#075c43] text-white px-3 pt-6 pb-4"><div className="text-[10px] tracking-widest">GKB CAPITAL</div><div className="mt-4 text-lg font-bold">Your portfolio</div><div className="text-[10px] opacity-80">Investments at a glance</div></div><div className="p-3"><div className="text-[10px] font-bold text-[#087e5a]">Portfolio overview</div><svg viewBox="0 0 120 55" className="w-full mt-3" aria-hidden="true"><path d="M0 48 L20 37 L38 42 L58 25 L78 30 L98 12 L120 5 V55 H0Z" fill="#d9f3e5"/><path d="M0 48 L20 37 L38 42 L58 25 L78 30 L98 12 L120 5" fill="none" stroke="#087e5a" strokeWidth="2"/></svg><div className="mt-3 grid gap-2 text-[10px] font-bold"><span className="rounded-md bg-[#edf8f2] p-2">Explore mutual funds</span><span className="rounded-md bg-[#edf8f2] p-2">Track investments</span></div></div></div></div><span className="absolute bottom-0 right-2 text-[10px] text-[#52675e]">Illustrative app preview</span></div>
+<div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"><div className="gkb-phone w-[158px] h-[300px] rounded-[29px] border-[6px] border-[#153e60] bg-white shadow-[15px_25px_45px_#164c7345] overflow-hidden text-left"><div className="bg-[#174e77] text-white px-3 pt-6 pb-4"><div className="text-[10px] tracking-widest">GKB CAPITAL</div><div className="mt-4 text-lg font-bold">Your portfolio</div><div className="text-[10px] opacity-80">Investments at a glance</div></div><div className="p-3"><div className="text-[10px] font-bold text-[#24648f]">Portfolio overview</div><svg viewBox="0 0 120 55" className="w-full mt-3" aria-hidden="true"><path d="M0 48 L20 37 L38 42 L58 25 L78 30 L98 12 L120 5 V55 H0Z" fill="#d9eaf7"/><path d="M0 48 L20 37 L38 42 L58 25 L78 30 L98 12 L120 5" fill="none" stroke="#24648f" strokeWidth="2"/></svg><div className="mt-3 grid gap-2 text-[10px] font-bold"><span className="rounded-md bg-[#edf5fb] p-2">Explore mutual funds</span><span className="rounded-md bg-[#edf5fb] p-2">Track investments</span></div></div></div></div><span className="absolute bottom-0 right-2 text-[10px] text-[#526575]">Illustrative app preview</span></div>
         <h3>Your investments. Wherever you go.</h3>
         <p>Browse mutual funds, invest and track your portfolio in the app.</p>
         <div className="flex flex-wrap justify-center gap-3 mt-5">
@@ -65,8 +65,8 @@ export function About() {
             ["Google Play","https://play.google.com/store/apps/details?id=com.gkbcapital.gkbcapital","GET IT ON"],
             ["App Store","https://apps.apple.com/app/gkb-capital/id6769322393","Download on the"]
           ].map(([name,href,caption],i)=>(
-            <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-3 min-h-[56px] px-5 py-3 rounded-xl bg-[#087e5a] !text-white border border-[#087e5a] shadow-md hover:bg-[#06583f] hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#087e5a] transition-all">
-              {i===0 ? <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" className="!bg-transparent"><path fill="#fff" d="M4 3v18l10-9z"/><path fill="#b7efd2" d="m5 2 13 7-3 3z"/><path fill="#e8c66d" d="m5 22 13-7-3-3z"/><path fill="#fff" d="m16 12 3-2 3 2-3 2z"/></svg> : <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" className="!bg-transparent" fill="currentColor"><path d="M17.1 12.2c0-2 1.7-3 1.8-3.1-1-1.5-2.6-1.7-3.2-1.7-1.4-.2-2.7.8-3.4.8-.7 0-1.8-.8-3-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.7 1.1 8.9.8 1.1 1.6 2.2 2.8 2.1 1.1 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.7-2.1c.9-1.2 1.2-2.4 1.2-2.5-.1 0-2.3-.9-2.3-3.8ZM14.8 5.9c.6-.8 1.1-1.9 1-3-.9 0-2 .6-2.7 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3Z"/></svg>}
+            <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-3 min-h-[56px] px-5 py-3 rounded-xl bg-[#24648f] !text-white border border-[#24648f] shadow-md hover:bg-[#174e77] hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#24648f] transition-all">
+              {i===0 ? <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" className="!bg-transparent"><path fill="#fff" d="M4 3v18l10-9z"/><path fill="#b7ddf5" d="m5 2 13 7-3 3z"/><path fill="#e8c66d" d="m5 22 13-7-3-3z"/><path fill="#fff" d="m16 12 3-2 3 2-3 2z"/></svg> : <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" className="!bg-transparent" fill="currentColor"><path d="M17.1 12.2c0-2 1.7-3 1.8-3.1-1-1.5-2.6-1.7-3.2-1.7-1.4-.2-2.7.8-3.4.8-.7 0-1.8-.8-3-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.7 1.1 8.9.8 1.1 1.6 2.2 2.8 2.1 1.1 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.7-2.1c.9-1.2 1.2-2.4 1.2-2.5-.1 0-2.3-.9-2.3-3.8ZM14.8 5.9c.6-.8 1.1-1.9 1-3-.9 0-2 .6-2.7 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3Z"/></svg>}
               <span className="flex flex-col items-start leading-tight"><span className="text-[10px] font-medium opacity-90">{caption}</span><span className="text-base font-bold">{name}</span></span>
             </a>
           ))}
@@ -79,11 +79,11 @@ export function Footer({ detail }: { detail: boolean }) {
   const root = detail ? "../" : "./";
   return (
     <footer
-      className="bg-[#092e27] text-white [&_a:hover]:text-[#84edbc] [&_small]:text-[#bdd8cf] [&_h3]:mt-0 [&_h3]:mb-2.5"
+      className="bg-[#092638] text-white [&_a:hover]:text-[#84c7ed] [&_small]:text-[#bdd5e6] [&_h3]:mt-0 [&_h3]:mb-2.5"
       id="contact"
     >
       <div className="wrap pt-12 pb-24">
-        <div className="grid gap-9 sm:grid-cols-2 xl:grid-cols-[1.05fr_.75fr_1.65fr_1.3fr_.85fr] text-sm leading-6 [&_h3]:text-lg [&_h3]:text-[#abedcc]">
+        <div className="grid gap-9 sm:grid-cols-2 xl:grid-cols-[1.05fr_.75fr_1.65fr_1.3fr_.85fr] text-sm leading-6 [&_h3]:text-lg [&_h3]:text-[#abd8f1]">
           <div>
             <a href={root} aria-label="GKB Capital home" className="mb-5">
               <img
@@ -96,7 +96,7 @@ export function Footer({ detail }: { detail: boolean }) {
               />
             </a>
             <div className="text-sm leading-6 font-bold">AMFI Registered Mutual Fund Distributor<br />ARN No. 356075</div>
-            <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs mt-4 text-[#abedcc]">{socials.map(([name,url]) => <a key={name} href={url} target="_blank" rel="noopener">{name}</a>)}</div>
+            <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs mt-4 text-[#abd8f1]">{socials.map(([name,url]) => <a key={name} href={url} target="_blank" rel="noopener">{name}</a>)}</div>
           </div>
           <div>
             <h3>Quick links</h3>
@@ -164,14 +164,14 @@ export function Footer({ detail }: { detail: boolean }) {
             </a>
           </div>
         </div>
-        <section aria-label="Important disclosures and risk disclaimer" className="w-full border-t border-white/20 mt-8 pt-6 text-center text-[13px] leading-relaxed text-[#d2e5df] [&_p]:!max-w-none [&_p]:!w-full [&_p]:!mx-auto [&_p]:break-words">
+        <section aria-label="Important disclosures and risk disclaimer" className="w-full border-t border-white/20 mt-8 pt-6 text-center text-[13px] leading-relaxed text-[#d2e5f2] [&_p]:!max-w-none [&_p]:!w-full [&_p]:!mx-auto [&_p]:break-words">
           <h3 className="text-base font-bold text-white !text-center">Important Disclosures &amp; Risk Disclaimer</h3>
           <p className="!text-white font-semibold !text-[14px] !mb-4 !text-center">Mutual Fund investments are subject to market risks, read all scheme related documents carefully.</p>
-          <div className="flex flex-col gap-3 [&_p]:!mb-0"><p className="!text-[#d2e5df] !text-[13px] !mb-3">GKB Capital is an AMFI Registered Mutual Fund Distributor (ARN-356075). AMFI registration does not constitute an endorsement or guarantee of investment performance. Distribution services should not be construed as independent investment advisory services. The distributor may receive commissions from asset management companies for distribution of regular plans. Investors should review the applicable commission disclosures and understand the differences between regular and direct plans.</p>
-          <p className="!text-[#d2e5df] !text-[13px] !mb-3">Past performance is not indicative of future results. Investment values and income may rise or fall, and investors may lose part or all of their invested capital. Returns are not assured or guaranteed. Please review the Scheme Information Document (SID), Statement of Additional Information (SAI), Key Information Memorandum (KIM), Riskometer, applicable expenses and exit loads before investing.</p>
-          <p className="!text-[#d2e5df] !text-[13px] !mb-3">Information, calculators and illustrations on this website are for general information and educational purposes only. Illustrative projections are hypothetical, are based on assumptions and do not represent actual or guaranteed returns. Nothing on this website constitutes a personalised investment, legal or tax recommendation. Investors should consider their objectives, risk tolerance and financial circumstances and seek appropriately qualified professional advice where necessary.</p>
-          <p className="!text-[#d2e5df] !text-[13px] !mb-3">Other financial products are subject to their respective issuer or provider terms, eligibility requirements and applicable regulations. Fixed deposits and bonds may involve credit, liquidity and interest-rate risks; equities, commodities and international investments may involve market and currency risks. Insurance, pension and loan products are subject to applicable policy or contractual terms. Tax treatment depends on individual circumstances and prevailing law.</p>
-          </div><p className="!text-[#d2e5df] !text-[13px] !mb-0 mt-4 !text-center">For further information, please refer to our <a className="underline" href="https://gkbcapital.in/disclaimer/">Disclaimer</a>, <a className="underline" href="https://gkbcapital.in/disclosure/">Disclosures</a> and <a className="underline" href="https://gkbcapital.in/privacy-policy/">Privacy Policy</a>.</p>
+          <div className="flex flex-col gap-3 [&_p]:!mb-0"><p className="!text-[#d2e5f2] !text-[13px] !mb-3">GKB Capital is an AMFI Registered Mutual Fund Distributor (ARN-356075). AMFI registration does not constitute an endorsement or guarantee of investment performance. Distribution services should not be construed as independent investment advisory services. The distributor may receive commissions from asset management companies for distribution of regular plans. Investors should review the applicable commission disclosures and understand the differences between regular and direct plans.</p>
+          <p className="!text-[#d2e5f2] !text-[13px] !mb-3">Past performance is not indicative of future results. Investment values and income may rise or fall, and investors may lose part or all of their invested capital. Returns are not assured or guaranteed. Please review the Scheme Information Document (SID), Statement of Additional Information (SAI), Key Information Memorandum (KIM), Riskometer, applicable expenses and exit loads before investing.</p>
+          <p className="!text-[#d2e5f2] !text-[13px] !mb-3">Information, calculators and illustrations on this website are for general information and educational purposes only. Illustrative projections are hypothetical, are based on assumptions and do not represent actual or guaranteed returns. Nothing on this website constitutes a personalised investment, legal or tax recommendation. Investors should consider their objectives, risk tolerance and financial circumstances and seek appropriately qualified professional advice where necessary.</p>
+          <p className="!text-[#d2e5f2] !text-[13px] !mb-3">Other financial products are subject to their respective issuer or provider terms, eligibility requirements and applicable regulations. Fixed deposits and bonds may involve credit, liquidity and interest-rate risks; equities, commodities and international investments may involve market and currency risks. Insurance, pension and loan products are subject to applicable policy or contractual terms. Tax treatment depends on individual circumstances and prevailing law.</p>
+          </div><p className="!text-[#d2e5f2] !text-[13px] !mb-0 mt-4 !text-center">For further information, please refer to our <a className="underline" href="https://gkbcapital.in/disclaimer/">Disclaimer</a>, <a className="underline" href="https://gkbcapital.in/disclosure/">Disclosures</a> and <a className="underline" href="https://gkbcapital.in/privacy-policy/">Privacy Policy</a>.</p>
         </section>
         <div className="mt-6 border-t border-white/20 pt-5">
           <nav aria-label="Legal and investor resources">
@@ -195,7 +195,7 @@ export function Footer({ detail }: { detail: boolean }) {
           </a>
         </div>
           </nav>
-          <div className="mt-5 border-t border-white/15 pt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between text-xs text-[#bdd8cf]">
+          <div className="mt-5 border-t border-white/15 pt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between text-xs text-[#bdd5e6]">
             <span>© {new Date().getFullYear()} GKB Capital Pvt Ltd. All rights reserved.</span>
             <span>AMFI Registered Mutual Fund Distributor · ARN-356075</span>
           </div>
@@ -214,7 +214,7 @@ export function Footer({ detail }: { detail: boolean }) {
           target="_blank"
           rel="noopener"
           aria-label="Chat with us on WhatsApp"
-          className="bg-[#098548] px-4 max-sm:px-3 border border-white/40"
+          className="bg-[#24648f] px-4 max-sm:px-3 border border-white/40"
         >
           <WhatsApp />
           <span className="max-sm:sr-only">Chat with us</span>

@@ -45,7 +45,7 @@ export function Shortcuts({ show }: Props) {
     </div>
   );
 }
-export function Header({ show }: Props) {
+export function Header({ show, detail }: Props & { detail: boolean }) {
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState("home");
   useEffect(() => {
@@ -78,8 +78,12 @@ export function Header({ show }: Props) {
   }, []);
   const link = (id: string, label: string) => (
     <a
-      href={"#" + id}
-      aria-current={current === id ? "location" : undefined}
+      href={(detail && id !== "contact" ? "index.html" : "") + "#" + id}
+      aria-current={
+        (detail && current !== "contact" ? "products" : current) === id
+          ? "location"
+          : undefined
+      }
       className="aria-[current=location]:text-pine min-[971px]:aria-[current=location]:shadow-[0_2px]"
     >
       {label}
@@ -90,7 +94,7 @@ export function Header({ show }: Props) {
       <div className="wrap flex items-center h-[84px] max-[741px]:h-[68px] justify-between text-[14px] font-bold">
         <a
           className="text-[26px] tracking-[-1.4px] gap-1.5 font-extrabold [&_span]:font-semibold [&_span]:text-pine [&_svg]:text-pine max-[741px]:text-[20px] max-[741px]:gap-[3px] max-[741px]:[&_svg]:w-[31px] max-[366px]:text-[18px]"
-          href="#home"
+          href={detail ? "index.html" : "#home"}
           aria-label="GKB Capital home"
         >
           <svg width="44" height="44" viewBox="0 0 44 44" fill="currentColor">

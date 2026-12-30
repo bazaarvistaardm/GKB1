@@ -1,7 +1,7 @@
 import { createRoot } from "react-dom/client";
 import { useState, useRef, useEffect } from "react";
-import { ArrowUpRight, X } from "lucide-react";
-import { menus, products, type Panel } from "./catalog";
+import { X } from "lucide-react";
+import { menus, type Panel } from "./catalog";
 import { Header, Shortcuts } from "./Access";
 import { Hero } from "./Hero";
 import { Calculator } from "./Calculator";
@@ -9,36 +9,11 @@ import { About, Footer } from "./Company";
 import "./theme.css";
 
 type Show = (panel: Panel, description?: string) => void;
-function Products({ show }: { show: Show }) {
-  return (
-    <section id="products" className="wrap section-pad">
-      <div className="label">Our products</div>
-      <h2>Ways to invest and protect</h2>
-      <div
-        id="cards"
-        className="grid grid-cols-5 gap-4 max-[1101px]:grid-cols-3 max-[741px]:grid-cols-2 max-[741px]:gap-2.5"
-      >
-        {products.map(([name, Icon, description, key]) => (
-          <button
-            key={name}
-            className="border border-line rounded-[18px] flex-wrap p-[22px] text-left font-[750] hover:bg-[#eef9f3] hover:-translate-y-1 max-[741px]:p-3.5 max-[741px]:text-[14px]"
-            onClick={() => {
-              const [, ...links] = key ? menus[key] : ([name] as Panel);
-              show(
-                [name, ...links, ["Contact GKB Capital", "#contact"]],
-                description,
-              );
-            }}
-          >
-            <Icon className="tile-icon" strokeWidth={1.8} />
-            <ArrowUpRight size={20} className="ml-auto text-[#488071]" />
-            <span className="w-full mt-3">{name}</span>
-          </button>
-        ))}
-      </div>
-    </section>
-  );
-}
+import { guides } from "./guides";
+import { ProductPage, Products } from "./ProductPage";
+const guide = guides.find((g) =>
+  location.pathname.endsWith("/" + g.slug + ".html"),
+);
 function App() {
   const [plan, select] = useState(0);
   const [content, setContent] = useState<{
@@ -53,13 +28,19 @@ function App() {
   const [title, ...links] = content?.panel ?? menus.login;
   return (
     <>
-      <Header show={show} />
+      <Header show={show} detail={!!guide} />
       <main>
-        <Hero onSip={() => select(0)} />
-        <Shortcuts show={show} />
-        <Products show={show} />
-        <Calculator plan={plan} select={select} />
-        <About />
+        {guide ? (
+          <ProductPage guide={guide} show={show} />
+        ) : (
+          <>
+            <Hero onSip={() => select(0)} />
+            <Shortcuts show={show} />
+            <Products />
+            <Calculator plan={plan} select={select} />
+            <About />
+          </>
+        )}
       </main>
       <Footer />
       <dialog

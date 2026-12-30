@@ -214,7 +214,7 @@ export function Footer({ detail }: { detail: boolean }) {
           target="_blank"
           rel="noopener"
           aria-label="Chat with us on WhatsApp"
-          className="bg-[#24648f] px-4 max-sm:px-3 border border-white/40"
+          className="bg-[#25D366] !text-white hover:bg-[#128C7E] px-4 max-sm:px-3 border border-white/40"
         >
           <WhatsApp />
           <span className="max-sm:sr-only">Chat with us</span>

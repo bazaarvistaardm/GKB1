@@ -5,3 +5,5 @@ cpSync("dist/build", "build", { recursive: true });
 cpSync("dist/index.html", "index.html");
 import { guides } from "./src/guides.ts";
 for (const { slug } of guides) cpSync("dist/" + slug + ".html", slug + ".html");
+for (const { slug } of guides)
+  cpSync("dist/" + slug, slug, { recursive: true });

@@ -78,7 +78,13 @@ export function Header({ show, detail }: Props & { detail: boolean }) {
   }, []);
   const link = (id: string, label: string) => (
     <a
-      href={(detail && id !== "contact" ? "index.html" : "") + "#" + id}
+      href={
+        id === "home"
+          ? detail
+            ? "../"
+            : "./"
+          : (detail && id !== "contact" ? "../" : "") + "#" + id
+      }
       aria-current={
         (detail && current !== "contact" ? "products" : current) === id
           ? "location"
@@ -94,7 +100,7 @@ export function Header({ show, detail }: Props & { detail: boolean }) {
       <div className="wrap flex items-center h-[84px] max-[741px]:h-[68px] justify-between text-[14px] font-bold">
         <a
           className="text-[26px] tracking-[-1.4px] gap-1.5 font-extrabold [&_span]:font-semibold [&_span]:text-pine [&_svg]:text-pine max-[741px]:text-[20px] max-[741px]:gap-[3px] max-[741px]:[&_svg]:w-[31px] max-[366px]:text-[18px]"
-          href={detail ? "index.html" : "#home"}
+          href={detail ? "../" : "./"}
           aria-label="GKB Capital home"
         >
           <svg width="44" height="44" viewBox="0 0 44 44" fill="currentColor">
@@ -116,7 +122,21 @@ export function Header({ show, detail }: Props & { detail: boolean }) {
           {link("home", "Home")}
           {link("about", "About us")}
           {link("products", "Products")}
-          <button className="gap-1" onClick={() => show(menus.investor)}>
+          <button
+            className="gap-1"
+            onClick={() =>
+              show(
+                detail
+                  ? [
+                      menus.investor[0],
+                      ["Investment calculator", "../#tools"],
+                      menus.investor[2],
+                      menus.investor[3],
+                    ]
+                  : menus.investor,
+              )
+            }
+          >
             Investor Zone <ChevronDown size={15} />
           </button>
           <a href="https://gkbcapital.in/kyc/">KYC</a>

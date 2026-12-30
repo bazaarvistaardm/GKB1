@@ -34,7 +34,7 @@ export const menus: Record<
   ],
   investor: [
     "Investor Zone",
-    ["Investment calculator", "index.html#tools"],
+    ["Investment calculator", "#tools"],
     ["Learning Center", "https://gkbcapital.in/learning-center/"],
     ["Blog", "https://gkbcapital.in/blog/"],
   ],

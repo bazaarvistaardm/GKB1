@@ -11,9 +11,17 @@ import "./theme.css";
 type Show = (panel: Panel, description?: string) => void;
 import { guides } from "./guides";
 import { ProductPage, Products } from "./ProductPage";
-const guide = guides.find((g) =>
-  location.pathname.endsWith("/" + g.slug + ".html"),
+// Normalize bookmarked entry files before resolving any relative links.
+const route = new URL(location.href);
+const oldProduct = guides.find((g) =>
+  route.pathname.endsWith("/" + g.slug + ".html"),
 );
+if (oldProduct) route.pathname = route.pathname.slice(0, -5) + "/";
+else route.pathname = route.pathname.replace(/\/index\.html$/, "/");
+if (route.hash === "#home") route.hash = "";
+if (route.href !== location.href)
+  history.replaceState(history.state, "", route);
+const guide = guides.find((g) => route.pathname.endsWith("/" + g.slug + "/"));
 function App() {
   const [plan, select] = useState(0);
   const [content, setContent] = useState<{

@@ -17,7 +17,7 @@ function picture(guide: Guide) {
   return art["./icons/" + guide.slug + ".webp"];
 }
 function url(guide: Guide) {
-  return guide.slug + ".html";
+  return guide.slug + "/";
 }
 
 export function Products() {
@@ -165,9 +165,9 @@ export function ProductPage({
             aria-label="Breadcrumb"
             className="flex gap-2 items-center flex-wrap text-xs md:text-sm text-[#587068]"
           >
-            <a href="index.html">Home</a>
+            <a href="../">Home</a>
             <ChevronRight size={14} />
-            <a href="index.html#products">Products</a>
+            <a href="../#products">Products</a>
             <ChevronRight size={14} />
             <span className="text-pine font-bold">{g.name}</span>
           </nav>
@@ -253,11 +253,11 @@ export function ProductPage({
           <p className="mt-4 max-w-3xl">{g.answer}</p>
         </details>
         <div className="flex justify-between gap-5 pt-10 text-sm md:text-lg font-bold text-pine">
-          <a href={url(prev)}>
+          <a href={"../" + url(prev)}>
             <ArrowLeft size={18} />
             {prev.name}
           </a>
-          <a className="text-right" href={url(next)}>
+          <a className="text-right" href={"../" + url(next)}>
             {next.name}
             <ArrowRight size={18} />
           </a>

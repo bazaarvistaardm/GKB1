@@ -57,7 +57,7 @@ export function Calculator({
     );
   }
   return (
-    <section id="tools" className="bg-[#f4faf7]">
+    <section id="tools" className="bg-[#f4f8fc]">
       <div className="wrap section-pad">
         <div className="label">Investor zone</div>
         <h2>Investment calculator</h2>
@@ -95,12 +95,12 @@ export function Calculator({
               </div>
             ))}
           </div>
-          <div className="flex items-center bg-[#07392f] text-white justify-center gap-[7%] rounded-3xl p-7 max-[1101px]:flex-col max-[741px]:gap-4">
+          <div className="flex items-center bg-[#153e60] text-white justify-center gap-[7%] rounded-3xl p-7 max-[1101px]:flex-col max-[741px]:gap-4">
             <div
               className="w-[36%] aspect-square rounded-full [mask-image:radial-gradient(transparent_52%,black_53%)] max-[1101px]:w-[120px]"
               style={{
                 background:
-                  "conic-gradient(#89efbf " +
+                  "conic-gradient(#89c9ef " +
                   (100 * paid) / total +
                   "%,#e7c578 0)",
               }}
@@ -112,13 +112,13 @@ export function Calculator({
               </strong>
               {["Invested amount", "Estimated gain"].map((name, i) => (
                 <p
-                  className="flex items-center gap-2 mt-5 text-[#c9eee2] text-[14px]"
+                  className="flex items-center gap-2 mt-5 text-[#c9e5f5] text-[14px]"
                   key={name}
                 >
                   <span
                     className={
                       "size-[9px] rounded-full " +
-                      (i ? "bg-[#e7c578]" : "bg-[#89efbf]")
+                      (i ? "bg-[#e7c578]" : "bg-[#89c9ef]")
                     }
                   />
                   {name}

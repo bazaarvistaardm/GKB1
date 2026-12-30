@@ -1,9 +1,9 @@
 import logo from "./logo.webp";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { guides } from "./guides";
-import qr from "./whatsapp.jpeg";
-const chat = "https://wa.aisensy.com/aablom";
-const scan = "https://wa.aisensy.com/aabj2q";
+import qr from "./whatsapp-direct.svg";
+const chat = "https://wa.me/919005800020";
+const scan = chat;
 const phone = "tel:+919005800020";
 const socials = [
   ["Facebook", "https://www.facebook.com/gkbcapital/"],
@@ -75,8 +75,8 @@ export function Footer({ detail }: { detail: boolean }) {
       className="bg-[#092e27] text-white [&_a:hover]:text-[#84edbc] [&_small]:text-[#bdd8cf] [&_h3]:mt-0 [&_h3]:mb-2.5"
       id="contact"
     >
-      <div className="wrap pt-14 pb-28">
-        <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-[1fr_1.1fr_1.35fr_.9fr] text-sm leading-6 [&_h3]:text-lg [&_h3]:text-[#abedcc]">
+      <div className="wrap pt-12 pb-24">
+        <div className="grid gap-9 sm:grid-cols-2 xl:grid-cols-[1.05fr_.75fr_1.65fr_1.3fr_.85fr] text-sm leading-6 [&_h3]:text-lg [&_h3]:text-[#abedcc]">
           <div>
             <a href={root} aria-label="GKB Capital home" className="mb-5">
               <img
@@ -88,6 +88,10 @@ export function Footer({ detail }: { detail: boolean }) {
                 loading="lazy"
               />
             </a>
+            <div className="text-sm leading-6 font-bold">AMFI Registered Mutual Fund Distributor<br />ARN No. 356075</div>
+            <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs mt-4 text-[#abedcc]">{socials.map(([name,url]) => <a key={name} href={url} target="_blank" rel="noopener">{name}</a>)}</div>
+          </div>
+          <div>
             <h3>Quick links</h3>
             <div className="grid gap-2 justify-items-start">
               <a href={root}>Home</a>
@@ -96,17 +100,10 @@ export function Footer({ detail }: { detail: boolean }) {
               <a href="https://gkbcapital.in/kyc/">KYC</a>
               <a href="#contact">Contact us</a>
             </div>
-            <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs mt-5 text-[#abedcc]">
-              {socials.map(([name, url]) => (
-                <a key={name} href={url} target="_blank" rel="noopener">
-                  {name}
-                </a>
-              ))}
-            </div>
           </div>
           <div>
             <h3>Products</h3>
-            <div className="grid gap-1.5 justify-items-start">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-2 justify-items-start">
               {guides.map((g) => (
                 <a key={g.slug} href={root + g.slug + "/"}>
                   {g.name}
@@ -119,13 +116,13 @@ export function Footer({ detail }: { detail: boolean }) {
             <address className="not-italic grid gap-4 justify-items-start">
               <div className="flex gap-2">
                 <MapPin size={17} className="mt-1" />
-                Shop No. B-16, 551 Jha/171
+                <span>Shop No. B-16, 551 Jha/171
                 <br />
                 Guru Ram Das Complex,
                 <br />
                 Ram Nagar Alambagh,
                 <br />
-                Lucknow - 226005
+                Lucknow - 226005</span>
               </div>
               <a href={phone}>
                 <Phone size={17} />
@@ -155,17 +152,12 @@ export function Footer({ detail }: { detail: boolean }) {
                 height="176"
                 alt="Open GKB Capital on WhatsApp"
                 loading="lazy"
-                className="rounded-xl bg-white p-2"
+                className="rounded-xl bg-white w-[150px] h-auto"
               />
             </a>
           </div>
         </div>
-        <div className="text-center mt-10 font-bold">
-          AMFI Registered Mutual Fund Distributor
-          <br />
-          ARN No. 356075
-        </div>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 mt-9 mb-5 border-t border-white/20 pt-6 text-[14px]">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 mt-8 mb-4 border-t border-white/20 pt-6 text-[14px]">
           <a href="https://gkbcapital.in/learning-center/">Learning Center</a>
           <a href="https://gkbcapital.in/blog/">Blog</a>
           <a href="https://gkbcapital.in/disclaimer/">Disclaimer</a>

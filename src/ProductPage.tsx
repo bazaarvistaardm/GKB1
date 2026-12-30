@@ -93,7 +93,7 @@ export function Products() {
           <div className="gkb-core relative mx-auto mb-8 size-[170px] min-[900px]:absolute min-[900px]:left-1/2 min-[900px]:top-1/2 min-[900px]:-translate-x-1/2 min-[900px]:-translate-y-1/2 min-[900px]:size-[210px]">
             <div className="gkb-ring absolute -inset-3 rounded-full border border-dashed border-[#d6b86b]/60"/>
             <div className="absolute inset-0 rounded-full border border-[#d6b86b]/50 bg-[radial-gradient(circle_at_32%_24%,#5aa983,#126044_40%,#05281e_78%)] shadow-[0_0_65px_#4ac78b35,inset_-15px_-18px_35px_#001c15] flex flex-col items-center justify-center">
-              <img src={logo} alt="GKB Capital" className="block w-[82%] h-auto object-contain rounded-sm bg-white px-[4%] py-[3%]" />
+              <img src={logo} alt="GKB Capital" className="block w-[82%] h-auto object-contain rounded-sm" />
             </div>
           </div>
           <div className="gkb-wheel gkb-product-wheel grid grid-cols-2 sm:grid-cols-3 gap-4 min-[900px]:block">

@@ -1,7 +1,7 @@
 @import "tailwindcss" source("./");
 @theme {
-  --color-pine: #24648f;
-  --color-line: #dce8f1;
+  --color-pine: #007953;
+  --color-line: #dce9e4;
   --animate-rise: rise 0.9s ease-out;
   @keyframes rise {
     from {
@@ -21,7 +21,7 @@
     @apply scroll-smooth scroll-pt-[88px];
   }
   body {
-    @apply text-[#153e60] font-[550] leading-[1.65];
+    @apply text-[#092f28] font-[550] leading-[1.65];
     font-family: Manrope, sans-serif;
   }
   a,
@@ -32,7 +32,7 @@
     @apply shrink-0;
   }
   p {
-    @apply text-[#526575] text-[17px] max-w-[540px];
+    @apply text-[#506760] text-[17px] max-w-[540px];
   }
   small {
     @apply block font-[550] text-[smaller];
@@ -62,25 +62,25 @@
     @apply rounded-xl py-4 px-6 text-[15px] font-[750] justify-center leading-normal max-[971px]:p-3.5 max-[971px]:text-[14px];
   }
   .primary {
-    @apply bg-pine text-white shadow-[0_6px_16px_#24648f15] hover:bg-[#174e77] hover:text-white hover:-translate-y-0.5;
+    @apply bg-pine text-white shadow-[0_6px_16px_#006b4915] hover:bg-[#00593e] hover:text-white hover:-translate-y-0.5;
   }
   .secondary {
-    @apply border border-[#99b9ce] bg-white/60 hover:bg-white hover:border-pine;
+    @apply border border-[#99bcb0] bg-white/60 hover:bg-white hover:border-pine;
   }
   .tile-icon {
-    @apply size-12 bg-[#eaf3f9] text-pine p-[11px] rounded-[14px];
+    @apply size-12 bg-[#e8f8ef] text-pine p-[11px] rounded-[14px];
   }
   .shortcuts > * {
     @apply w-1/4 px-[2.2%] gap-3.5 text-left font-extrabold border-l border-line first:border-0 max-[1101px]:gap-2 max-[1101px]:px-[1.5%] max-[971px]:w-1/2 max-[971px]:px-[4%] max-[971px]:nth-3:border-0 max-[741px]:text-[13px] max-[741px]:px-[3%] max-[741px]:gap-1.5;
   }
   .shortcuts small {
-    @apply text-[#627586] text-[13px] max-[741px]:text-[10px];
+    @apply text-[#62756f] text-[13px] max-[741px]:text-[10px];
   }
   .shortcuts .tile-icon {
     @apply max-[741px]:size-8 max-[741px]:p-1.5 max-[741px]:rounded-[9px] max-[366px]:hidden;
   }
   .shortcuts svg:last-child {
-    @apply ml-auto text-[#487b9e] max-[741px]:hidden;
+    @apply ml-auto text-[#488071] max-[741px]:hidden;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -200,49 +200,3 @@
   #about a[target="_blank"] { min-width:0; flex:1 1 120px; padding-inline:8px; }
   #about a[target="_blank"] svg { width:20px; }
 }
-
-/* Premium sapphire finish — static highlights, no changes to motion or layout. */
-body { background: #fcfdff; }
-header { background: linear-gradient(180deg,#fff 0%,#f5faff 100%); box-shadow: 0 1px 0 #b6d0e34d,0 8px 24px #153e6008; }
-.primary, #about a[target="_blank"] {
-  background-image: linear-gradient(180deg,#ffffff30 0%,#ffffff08 45%,#061d3826 100%),linear-gradient(115deg,#347eaf,#174e77);
-  box-shadow: inset 0 1px 0 #ffffff65,0 5px 15px #153e6026;
-}
-.primary:hover, #about a[target="_blank"]:hover { background-image: linear-gradient(180deg,#ffffff25,transparent 55%),linear-gradient(115deg,#286e9f,#103c60); }
-.secondary, .tile-icon { background-image: linear-gradient(145deg,#fff,#e4eff9); box-shadow: inset 0 1px 0 #fff,0 3px 10px #153e600b; }
-.shortcuts { background-image: linear-gradient(160deg,#fff,#f0f7fc); box-shadow: inset 0 1px 0 #fff,0 12px 32px #153e6012; }
-#products { background-image: radial-gradient(ellipse at 50% 0%,#78b9e32b,transparent 55%),radial-gradient(ellipse at 50% 48%,#28618c 0%,#10354f 56%,#081f33 100%); }
-#products .gkb-core > div:not(.gkb-ring) { background-image: radial-gradient(ellipse at 29% 17%,#c0e5ff85,transparent 38%),radial-gradient(circle at 32% 24%,#619bc4,#245f8b 40%,#0a2941 78%); }
-#products .gkb-planet { background-image: linear-gradient(145deg,#fff 8%,#e4f1fb 55%,#bfd9ed); box-shadow: inset 0 1px 2px #fff,0 5px 15px #061a2c40; }
-#tools, #about { background-image: radial-gradient(ellipse at 85% 20%,#e4f2fc80,transparent 60%); }
-#example, dialog { background-image: linear-gradient(145deg,#fff,#f1f7fc); box-shadow: inset 0 1px 0 #fff,0 12px 32px #153e6010; }
-#tools .rounded-3xl { background: linear-gradient(145deg,#245c85,#10354f 65%,#081f33); color:#fff; box-shadow: inset 0 1px 0 #ffffff35,0 12px 32px #153e6026; }
-#tools .rounded-3xl p { color:#e0effa; }
-#tools .rounded-3xl :is(strong,b,small) { color:#fff; }
-footer { background-image: radial-gradient(ellipse at 15% 0%,#347eaf35,transparent 58%),linear-gradient(155deg,#153e60,#081f33 80%); }
-
-/* Premium CTA finish: crisp sapphire enamel, restrained metallic edge. */
-.primary, #about a[target="_blank"] {
-  border: 1px solid #28658f;
-  border-radius: 10px;
-  background-image: linear-gradient(180deg,#ffffff32 0%,#ffffff08 48%,#071e3829 100%),linear-gradient(115deg,#3278a9 0%,#174e77 65%,#123d60 100%);
-  box-shadow: inset 0 1px 0 #ffffff65,inset 0 -1px 0 #061b3040,0 4px 8px #153e6018,0 9px 20px #153e6014;
-  color: #fff;
-  font-weight: 750;
-}
-.primary:hover, #about a[target="_blank"]:hover {
-  background-image: linear-gradient(180deg,#ffffff38,transparent 60%),linear-gradient(115deg,#387faf,#123d60);
-  box-shadow: inset 0 1px 0 #ffffff70,0 6px 18px #153e6030;
-  color: #fff;
-}
-.primary:active, #about a[target="_blank"]:active { box-shadow: inset 0 2px 5px #061b3040; }
-.primary:focus-visible, .secondary:focus-visible, #about a[target="_blank"]:focus-visible { outline: 2px solid #347eaf; outline-offset: 4px; }
-.secondary {
-  border-radius: 10px;
-  border-color: #b1c9dc;
-  background-image: linear-gradient(180deg,#fff,#edf5fb);
-  box-shadow: inset 0 1px 0 #fff,0 3px 9px #153e600c;
-}
-.secondary:hover { border-color:#347eaf; background-image:linear-gradient(180deg,#fff,#e2eff9); }
-.primary svg, .secondary svg { stroke-width:1.7; }
-@media(max-width:740px) { .primary,.secondary,#about a[target="_blank"] { min-height:44px; } }

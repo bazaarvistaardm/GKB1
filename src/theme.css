@@ -200,3 +200,20 @@
   #about a[target="_blank"] { min-width:0; flex:1 1 120px; padding-inline:8px; }
   #about a[target="_blank"] svg { width:20px; }
 }
+
+/* Premium sapphire finish — static highlights, no changes to motion or layout. */
+body { background: #fcfdff; }
+header { background: linear-gradient(180deg,#fff 0%,#f5faff 100%); box-shadow: 0 1px 0 #b6d0e34d,0 8px 24px #153e6008; }
+.primary, #about a[target="_blank"] {
+  background-image: linear-gradient(180deg,#ffffff30 0%,#ffffff08 45%,#061d3826 100%),linear-gradient(115deg,#347eaf,#174e77);
+  box-shadow: inset 0 1px 0 #ffffff65,0 5px 15px #153e6026;
+}
+.primary:hover, #about a[target="_blank"]:hover { background-image: linear-gradient(180deg,#ffffff25,transparent 55%),linear-gradient(115deg,#286e9f,#103c60); }
+.secondary, .tile-icon { background-image: linear-gradient(145deg,#fff,#e4eff9); box-shadow: inset 0 1px 0 #fff,0 3px 10px #153e600b; }
+.shortcuts { background-image: linear-gradient(160deg,#fff,#f0f7fc); box-shadow: inset 0 1px 0 #fff,0 12px 32px #153e6012; }
+#products { background-image: radial-gradient(ellipse at 50% 0%,#78b9e32b,transparent 55%),radial-gradient(ellipse at 50% 48%,#28618c 0%,#10354f 56%,#081f33 100%); }
+#products .gkb-core > div:not(.gkb-ring) { background-image: radial-gradient(ellipse at 29% 17%,#c0e5ff85,transparent 38%),radial-gradient(circle at 32% 24%,#619bc4,#245f8b 40%,#0a2941 78%); }
+#products .gkb-planet { background-image: linear-gradient(145deg,#fff 8%,#e4f1fb 55%,#bfd9ed); box-shadow: inset 0 1px 2px #fff,0 5px 15px #061a2c40; }
+#tools, #about { background-image: radial-gradient(ellipse at 85% 20%,#e4f2fc80,transparent 60%); }
+#tools .rounded-3xl, #example, dialog { background-image: linear-gradient(145deg,#fff,#f1f7fc); box-shadow: inset 0 1px 0 #fff,0 12px 32px #153e6010; }
+footer { background-image: radial-gradient(ellipse at 15% 0%,#347eaf35,transparent 58%),linear-gradient(155deg,#153e60,#081f33 80%); }

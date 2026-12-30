@@ -21,115 +21,65 @@ function url(guide: Guide) {
 }
 
 export function Products() {
-  const grid = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState<number | null>(null);
+  const [entered, setEntered] = useState(false);
+  const section = useRef<HTMLElement>(null);
   useEffect(() => {
-    const element = grid.current;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!element || reduced.matches || !("IntersectionObserver" in window))
-      return;
-    const cards = Array.from(element.querySelectorAll<HTMLAnchorElement>("a"));
-    const animations: Animation[] = [];
-    function reveal(card: HTMLAnchorElement, animate: boolean) {
-      if (card.dataset.reveal !== "pending") return;
-      delete card.dataset.reveal;
-      observer.unobserve(card);
-      if (!animate || reduced.matches) return;
-      const index = cards.indexOf(card);
-      const columns = getComputedStyle(element!).gridTemplateColumns.split(
-        " ",
-      ).length;
-      const row = Math.floor(index / columns);
-      const column = index % columns;
-      // Alternate within each row and reverse the starting side on the next row.
-      const direction = (column + row) % 2 === 0 ? 1 : -1;
-      const distance = columns === 2 ? 40 : 84;
-      animations.push(
-        card.animate(
-          [
-            {
-              opacity: 0,
-              transform: "translateX(" + direction * distance + "px)",
-            },
-            { opacity: 1, transform: "translateX(0)" },
-          ],
-          {
-            duration: 720,
-            delay: column * 65,
-            easing: "cubic-bezier(.22,1,.36,1)",
-            fill: "backwards",
-          },
-        ),
-      );
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting)
-            reveal(entry.target as HTMLAnchorElement, true);
-        }
-      },
-      { threshold: 0.15 },
-    );
-    function onFocus(event: FocusEvent) {
-      const card = (event.target as HTMLElement).closest<HTMLAnchorElement>(
-        "a",
-      );
-      if (card) {
-        reveal(card, false);
-        card.getAnimations().forEach((animation) => animation.finish());
-      }
-    }
-    function onMotionChange() {
-      if (reduced.matches) {
-        cards.forEach((card) => reveal(card, false));
-        animations.forEach((animation) => animation.cancel());
-      }
-    }
-    cards.forEach((card) => {
-      card.dataset.reveal = "pending";
-      observer.observe(card);
-    });
-    element.addEventListener("focusin", onFocus);
-    reduced.addEventListener("change", onMotionChange);
-    return () => {
-      observer.disconnect();
-      element.removeEventListener("focusin", onFocus);
-      reduced.removeEventListener("change", onMotionChange);
-      cards.forEach((card) => delete card.dataset.reveal);
-      animations.forEach((animation) => animation.cancel());
-    };
+    if (!section.current || !("IntersectionObserver" in window)) { setEntered(true); return; }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setEntered(true); observer.disconnect(); }
+    }, { threshold: .08 });
+    observer.observe(section.current);
+    return () => observer.disconnect();
   }, []);
+  const points = guides.map((_, i) => {
+    const angle = -Math.PI / 2 + i * Math.PI * 2 / guides.length;
+    return { x: 50 + 39 * Math.cos(angle), y: 50 + 38 * Math.sin(angle) };
+  });
   return (
-    <section id="products" className="section-pad overflow-x-clip">
-      <div className="wrap">
-        <div className="label">Our products</div>
-        <h2>Ways to invest and protect</h2>
-        <div
-          id="cards"
-          ref={grid}
-          className="grid grid-cols-2 min-[741px]:grid-cols-3 min-[1101px]:grid-cols-5 gap-3 md:gap-5"
-        >
-          {guides.map((g) => (
-            <a
-              href={url(g)}
-              key={g.slug}
-              className="group relative flex-col items-start justify-between rounded-3xl border border-line bg-linear-to-b from-[#f0faf5] to-white px-4 py-5 md:p-6 font-extrabold text-sm md:text-base hover:-translate-y-1 hover:shadow-lg hover:shadow-emerald-900/5"
-            >
-              <ArrowUpRight
-                size={19}
-                className="absolute top-4 right-4 text-pine"
-              />
-              <img
-                src={picture(g)}
-                width={110}
-                height={110}
-                loading="lazy"
-                alt=""
-                className="mix-blend-multiply size-20 md:size-26 mb-3 transition-transform duration-500 group-hover:scale-105"
-              />
-              {g.name}
-            </a>
-          ))}
+    <section ref={section} id="products" className="section-pad overflow-hidden text-white bg-[radial-gradient(ellipse_at_center,#175b43_0%,#082e25_55%,#041d18_100%)]">
+      <style>{`
+        @keyframes gkb-float { 50% { translate: 0 -7px; } }
+        @keyframes gkb-orbit { to { transform: rotate(360deg); } }
+        @keyframes gkb-enter { from { opacity: 0; translate: var(--entry-x) 0; } }
+        @keyframes gkb-pulse { to { stroke-dashoffset: -40; } }
+        .gkb-planet { animation: gkb-float 4.5s ease-in-out infinite; }
+        .gkb-entered .gkb-node { animation: gkb-enter .85s cubic-bezier(.22,1,.36,1) backwards; }
+        .gkb-ring { animation: gkb-orbit 24s linear infinite; }
+        .gkb-beam { animation: gkb-pulse 1s linear infinite; }
+        @media (prefers-reduced-motion: reduce) { .gkb-planet,.gkb-node,.gkb-ring,.gkb-beam { animation:none!important; } }
+      `}</style>
+      <div className="wrap text-center">
+        <div className="label justify-center text-[#a8d8bd]">The GKB Capital ecosystem</div>
+        <h2 className="mb-3">One vision. Endless possibilities.</h2>
+        <p className="mx-auto text-[#b9d8ca]">Explore your financial universe. Select a solution to discover more.</p>
+        <div className={"relative mx-auto mt-8 max-w-[1100px] min-[900px]:h-[690px] " + (entered ? "gkb-entered" : "")}>
+          <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full hidden min-[900px]:block pointer-events-none">
+            <ellipse cx="50" cy="50" rx="39" ry="38" fill="none" stroke="#d7b96b" strokeOpacity=".24" strokeWidth=".13"/>
+            <ellipse cx="50" cy="50" rx="29" ry="28" fill="none" stroke="#d7b96b" strokeOpacity=".18" strokeWidth=".12" strokeDasharray=".4 1"/>
+            {points.map((p,i)=><line key={i} x1="50" y1="50" x2={p.x} y2={p.y} stroke={active===i?"#f6d889":"#a6d6bd"} strokeOpacity={active===i?1:.17} strokeWidth={active===i?.28:.12} strokeDasharray={active===i?"1 1":undefined} className={active===i?"gkb-beam":""}/>)}
+          </svg>
+          <div className="relative mx-auto mb-8 size-[170px] min-[900px]:absolute min-[900px]:left-1/2 min-[900px]:top-1/2 min-[900px]:-translate-x-1/2 min-[900px]:-translate-y-1/2 min-[900px]:size-[230px]">
+            <div className="gkb-ring absolute -inset-3 rounded-full border border-dashed border-[#d6b86b]/60"/>
+            <div className="absolute inset-0 rounded-full border border-[#d6b86b]/50 bg-[radial-gradient(circle_at_32%_24%,#5aa983,#126044_40%,#05281e_78%)] shadow-[0_0_65px_#4ac78b35,inset_-15px_-18px_35px_#001c15] flex flex-col items-center justify-center">
+              <span className="text-[#f3d38b] text-4xl font-extrabold tracking-tight">GKB</span><span className="text-xs tracking-[.35em]">CAPITAL</span>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 min-[900px]:block">
+            {guides.map((g,i)=>(
+              <a key={g.slug} href={url(g)} onMouseEnter={()=>setActive(i)} onMouseLeave={()=>setActive(null)} onFocus={()=>setActive(i)} onBlur={()=>setActive(null)}
+                style={{"--entry-x":i%2===0?"60px":"-60px", "--node-x":points[i].x+"%", "--node-y":points[i].y+"%", animationDelay:i*65+"ms"} as React.CSSProperties}
+                className="gkb-node group flex flex-col items-center justify-center gap-2 min-h-[145px] rounded-2xl focus-visible:outline-2 focus-visible:outline-[#f3d38b] hover:text-[#f3d38b] min-[900px]:absolute min-[900px]:left-[var(--node-x)] min-[900px]:top-[var(--node-y)] min-[900px]:-translate-x-1/2 min-[900px]:-translate-y-1/2 min-[900px]:w-[170px]">
+                <div className="gkb-planet rounded-full size-[96px] md:size-[112px] bg-[#e8f5ec] p-2 shadow-[0_8px_30px_#001a17aa] border border-[#d6b86b]/70 group-hover:scale-110 group-hover:shadow-[0_0_32px_#d6b86b66] transition-all duration-500" style={{animationDelay:i*.37+"s"}}>
+                  <img src={picture(g)} alt="" width={110} height={110} loading="lazy" className="size-full object-contain rounded-full mix-blend-multiply"/>
+                </div>
+                <span className="text-sm font-bold leading-tight">{g.name} <ArrowUpRight size={13} className="inline opacity-70"/></span>
+              </a>
+            ))}
+          </div>
+        </div>
+        <div className="min-h-[76px] mt-4 text-[#c5e1d3]" aria-live="polite">
+          {active===null ? "Ten solutions. One connected financial journey." : <><strong className="block text-[#f3d38b]">{guides[active].name}</strong><span className="block max-w-xl mx-auto text-sm">{guides[active].intro}</span></>}
         </div>
       </div>
     </section>

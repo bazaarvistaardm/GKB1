@@ -38,7 +38,7 @@ export function Products() {
     return { x: 50 + 36 * Math.cos(angle), y: 50 + 36 * Math.sin(angle) };
   });
   return (
-    <section ref={section} id="products" className="section-pad overflow-hidden text-white bg-[radial-gradient(ellipse_at_center,#245c85_0%,#10354f_55%,#081f33_100%)]">
+    <section ref={section} id="products" className="section-pad overflow-hidden text-white bg-[radial-gradient(ellipse_at_center,#175b43_0%,#082e25_55%,#041d18_100%)]">
       <style>{`
         @keyframes gkb-float { 50% { translate: 0 -7px; } }
         @keyframes gkb-orbit { to { transform: rotate(360deg); } }
@@ -81,18 +81,18 @@ export function Products() {
         @media (prefers-reduced-motion: reduce) { .gkb-planet,.gkb-node,.gkb-ring,.gkb-beam { animation:none!important; } }
       `}</style>
       <div className="wrap text-center">
-        <div className="label justify-center text-[#a8cee8]">The GKB Capital ecosystem</div>
+        <div className="label justify-center text-[#a8d8bd]">The GKB Capital ecosystem</div>
         <h2 className="mb-3">One vision. Endless possibilities.</h2>
-        <p className="mx-auto text-[#b9d4e7]">Explore your financial universe. Select a solution to discover more.</p>
+        <p className="mx-auto text-[#b9d8ca]">Explore your financial universe. Select a solution to discover more.</p>
         <div className={"gkb-orbit-stage relative mx-auto mt-8 max-w-[1100px] min-[900px]:aspect-[1.5] " + (entered ? "gkb-entered" : "")}>
           <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full hidden min-[900px]:block pointer-events-none">
             <ellipse cx="50" cy="50" rx="36" ry="36" fill="none" stroke="#d7b96b" strokeOpacity=".24" strokeWidth=".13"/>
             <ellipse cx="50" cy="50" rx="27" ry="27" fill="none" stroke="#d7b96b" strokeOpacity=".18" strokeWidth=".12" strokeDasharray=".4 1"/>
-            <g className="gkb-wheel" style={{transformBox:"view-box"}}>{points.map((p,i)=><line key={i} data-orbit-line={i} x1="50" y1="50" x2={p.x} y2={p.y} stroke={active===i?"#f6d889":"#a6cde8"} strokeOpacity={active===i?1:.17} strokeWidth={active===i?.28:.12} strokeDasharray={active===i?"1 1":undefined} className={active===i?"gkb-beam":""}/>)}</g>
+            <g className="gkb-wheel" style={{transformBox:"view-box"}}>{points.map((p,i)=><line key={i} data-orbit-line={i} x1="50" y1="50" x2={p.x} y2={p.y} stroke={active===i?"#f6d889":"#a6d6bd"} strokeOpacity={active===i?1:.17} strokeWidth={active===i?.28:.12} strokeDasharray={active===i?"1 1":undefined} className={active===i?"gkb-beam":""}/>)}</g>
           </svg>
           <div className="gkb-core relative mx-auto mb-8 size-[170px] min-[900px]:absolute min-[900px]:left-1/2 min-[900px]:top-1/2 min-[900px]:-translate-x-1/2 min-[900px]:-translate-y-1/2 min-[900px]:size-[210px]">
             <div className="gkb-ring absolute -inset-3 rounded-full border border-dashed border-[#d6b86b]/60"/>
-            <div className="absolute inset-0 rounded-full border border-[#d6b86b]/50 bg-[radial-gradient(circle_at_32%_24%,#619bc4,#245f8b_40%,#0a2941_78%)] shadow-[0_0_65px_#65b6e835,inset_-15px_-18px_35px_#061a2c] flex flex-col items-center justify-center">
+            <div className="absolute inset-0 rounded-full border border-[#d6b86b]/50 bg-[radial-gradient(circle_at_32%_24%,#5aa983,#126044_40%,#05281e_78%)] shadow-[0_0_65px_#4ac78b35,inset_-15px_-18px_35px_#001c15] flex flex-col items-center justify-center">
               <img src={logo} alt="GKB Capital" className="block w-[82%] h-auto object-contain rounded-sm" />
             </div>
           </div>
@@ -101,7 +101,7 @@ export function Products() {
               <a key={g.slug} data-orbit-node={i} href={url(g)} onMouseEnter={()=>setActive(i)} onMouseLeave={()=>setActive(null)} onFocus={()=>setActive(i)} onBlur={()=>setActive(null)}
                 style={{"--entry-x":i%2===0?"60px":"-60px", "--node-x":points[i].x+"%", "--node-y":points[i].y+"%", animationDelay:i*65+"ms"} as React.CSSProperties}
                 className="gkb-node group flex flex-col items-center justify-center gap-2 min-h-[145px] rounded-2xl focus-visible:outline-2 focus-visible:outline-[#f3d38b] hover:text-[#f3d38b] min-[900px]:absolute min-[900px]:left-[var(--node-x)] min-[900px]:top-[var(--node-y)] min-[900px]:-translate-x-1/2 min-[900px]:-translate-y-1/2 min-[900px]:w-[150px]">
-                <div className="gkb-upright flex flex-col items-center gap-2"><div className="gkb-planet rounded-full size-[96px] md:size-[112px] bg-[#e8f3fb] p-2 shadow-[0_8px_30px_#061a2caa] border border-[#d6b86b]/70 group-hover:scale-110 group-hover:shadow-[0_0_32px_#d6b86b66] transition-all duration-500" style={{animationDelay:i*.37+"s"}}>
+                <div className="gkb-upright flex flex-col items-center gap-2"><div className="gkb-planet rounded-full size-[96px] md:size-[112px] bg-[#e8f5ec] p-2 shadow-[0_8px_30px_#001a17aa] border border-[#d6b86b]/70 group-hover:scale-110 group-hover:shadow-[0_0_32px_#d6b86b66] transition-all duration-500" style={{animationDelay:i*.37+"s"}}>
                   <img src={picture(g)} alt="" width={110} height={110} loading="lazy" className="size-full object-contain rounded-full mix-blend-multiply"/>
                 </div>
                 <span className="text-sm font-bold leading-tight">{g.name} <ArrowUpRight size={13} className="inline opacity-70"/></span></div>
@@ -109,7 +109,7 @@ export function Products() {
             ))}
           </div>
         </div>
-        <div className="min-h-[76px] mt-4 text-[#c5dced]" aria-live="polite">
+        <div className="min-h-[76px] mt-4 text-[#c5e1d3]" aria-live="polite">
           {active===null ? "Ten solutions. One connected financial journey." : <><strong className="block text-[#f3d38b]">{guides[active].name}</strong><span className="block max-w-xl mx-auto text-sm">{guides[active].intro}</span></>}
         </div>
       </div>
@@ -150,7 +150,7 @@ function Amount({ value }: { value: number }) {
   return (
     <strong
       ref={ref}
-      className="block text-[clamp(30px,4vw,64px)] tracking-[-.05em] text-[#a7d9f3] tabular-nums"
+      className="block text-[clamp(30px,4vw,64px)] tracking-[-.05em] text-[#a7f3cd] tabular-nums"
     >
       {rupees(amount)}
     </strong>
@@ -165,10 +165,10 @@ function Example({ example: e }: { example: Guide["example"] }) {
   return (
     <section
       id="example"
-      className="wrap bg-[#153e60] rounded-[28px] p-6 md:p-12 grid md:grid-cols-2 items-center gap-9 md:gap-[8%] text-white"
+      className="wrap bg-[#07392f] rounded-[28px] p-6 md:p-12 grid md:grid-cols-2 items-center gap-9 md:gap-[8%] text-white"
     >
       <div>
-        <div className="label text-[#a7d9f3]">Interactive example</div>
+        <div className="label text-[#a7f3cd]">Interactive example</div>
         <h2 className="text-[clamp(26px,2.6vw,40px)]">{e.title}</h2>
         <label
           htmlFor="scenario"
@@ -182,7 +182,7 @@ function Example({ example: e }: { example: Guide["example"] }) {
         <input
           id="scenario"
           type="range"
-          className="w-full accent-[#92cef0] cursor-pointer"
+          className="w-full accent-[#92efba] cursor-pointer"
           {...{ min, max, step, value }}
           aria-valuetext={formatted}
           onChange={(event) => {
@@ -196,14 +196,14 @@ function Example({ example: e }: { example: Guide["example"] }) {
         {edited ? (
           <strong
             aria-live="polite"
-            className="block text-[clamp(30px,4vw,64px)] tracking-[-.05em] text-[#a7d9f3] tabular-nums"
+            className="block text-[clamp(30px,4vw,64px)] tracking-[-.05em] text-[#a7f3cd] tabular-nums"
           >
             {rupees(e.result(value))}
           </strong>
         ) : (
           <Amount value={e.result(value)} />
         )}
-        <p className="text-[#c8deed] text-sm mt-2">{e.note}</p>
+        <p className="text-[#c8e0d9] text-sm mt-2">{e.note}</p>
       </div>
     </section>
   );
@@ -221,11 +221,11 @@ export function ProductPage({
   const portal = g.portal;
   return (
     <>
-      <section className="bg-[radial-gradient(ellipse_at_78%_66%,#d3e9f8,transparent_48%),linear-gradient(115deg,#fcfdff,#edf5fb)] overflow-hidden border-b border-line">
+      <section className="bg-[radial-gradient(ellipse_at_78%_66%,#d3f3e0,transparent_48%),linear-gradient(115deg,#fcfefb,#edf9f3)] overflow-hidden border-b border-line">
         <div className="wrap pt-7 pb-10 md:pb-14">
           <nav
             aria-label="Breadcrumb"
-            className="flex gap-2 items-center flex-wrap text-xs md:text-sm text-[#526575]"
+            className="flex gap-2 items-center flex-wrap text-xs md:text-sm text-[#587068]"
           >
             <a href="../">Home</a>
             <ChevronRight size={14} />

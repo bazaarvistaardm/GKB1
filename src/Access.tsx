@@ -14,7 +14,7 @@ import { menus, type Panel } from "./catalog";
 type Props = { show: (panel: Panel) => void };
 export function Shortcuts({ show }: Props) {
   return (
-    <div className="wrap shortcuts flex items-center relative mt-[-54px] bg-white border border-line rounded-[23px] shadow-[0_16px_45px_#114a3810] py-7 max-[971px]:flex-wrap max-[971px]:gap-y-6 max-[741px]:py-[18px] max-[741px]:gap-y-[18px]">
+    <div className="wrap shortcuts flex items-center relative mt-[-54px] bg-white border border-line rounded-[23px] shadow-[0_16px_45px_#153e6010] py-7 max-[971px]:flex-wrap max-[971px]:gap-y-6 max-[741px]:py-[18px] max-[741px]:gap-y-[18px]">
       <button onClick={() => show(menus.funds)}>
         <ChartPie size={20} strokeWidth={1.8} className="tile-icon" />
         <span>
@@ -98,7 +98,7 @@ export function Header({ show, detail }: Props & { detail: boolean }) {
   );
   return (
     <>
-      <div className="bg-[#07392f] text-white">
+      <div className="bg-[#153e60] text-white">
         <div
           role="group"
           aria-label="Investor shortcuts"

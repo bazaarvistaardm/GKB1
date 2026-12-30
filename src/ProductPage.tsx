@@ -24,6 +24,33 @@ export function Products() {
   const [active, setActive] = useState<number | null>(null);
   const [entered, setEntered] = useState(false);
   const section = useRef<HTMLElement>(null);
+  const orbit = useRef<HTMLDivElement>(null);
+  const paused = useRef(false);
+  useEffect(() => {
+    const desktop = matchMedia("(min-width: 900px)");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0, phase = 0, previous = 0;
+    const tick = (now: number) => {
+      const delta = previous ? Math.min(now - previous, 50) : 0;
+      previous = now;
+      if (desktop.matches && !reduced.matches && !paused.current && !document.hidden) phase += delta * Math.PI * 2 / 90000;
+      const root = orbit.current;
+      if (root && desktop.matches) {
+        guides.forEach((_, i) => {
+          const a = -Math.PI / 2 + i * Math.PI * 2 / guides.length + (reduced.matches ? 0 : phase);
+          const x = 50 + 39 * Math.cos(a), y = 50 + 38 * Math.sin(a);
+          const node = root.querySelector<HTMLElement>(`[data-orbit-node="${i}"]`);
+          node?.style.setProperty("--node-x", x + "%");
+          node?.style.setProperty("--node-y", y + "%");
+          const line = root.querySelector<SVGLineElement>(`[data-orbit-line="${i}"]`);
+          line?.setAttribute("x2", String(x)); line?.setAttribute("y2", String(y));
+        });
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, []);
   useEffect(() => {
     if (!section.current || !("IntersectionObserver" in window)) { setEntered(true); return; }
     const observer = new IntersectionObserver(([entry]) => {
@@ -53,11 +80,11 @@ export function Products() {
         <div className="label justify-center text-[#a8d8bd]">The GKB Capital ecosystem</div>
         <h2 className="mb-3">One vision. Endless possibilities.</h2>
         <p className="mx-auto text-[#b9d8ca]">Explore your financial universe. Select a solution to discover more.</p>
-        <div className={"relative mx-auto mt-8 max-w-[1100px] min-[900px]:h-[690px] " + (entered ? "gkb-entered" : "")}>
+        <div ref={orbit} onMouseEnter={()=>{paused.current=true}} onMouseLeave={()=>{paused.current=false}} onFocusCapture={()=>{paused.current=true}} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget)) paused.current=false}} className={"relative mx-auto mt-8 max-w-[1100px] min-[900px]:h-[690px] " + (entered ? "gkb-entered" : "")}>
           <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full hidden min-[900px]:block pointer-events-none">
             <ellipse cx="50" cy="50" rx="39" ry="38" fill="none" stroke="#d7b96b" strokeOpacity=".24" strokeWidth=".13"/>
             <ellipse cx="50" cy="50" rx="29" ry="28" fill="none" stroke="#d7b96b" strokeOpacity=".18" strokeWidth=".12" strokeDasharray=".4 1"/>
-            {points.map((p,i)=><line key={i} x1="50" y1="50" x2={p.x} y2={p.y} stroke={active===i?"#f6d889":"#a6d6bd"} strokeOpacity={active===i?1:.17} strokeWidth={active===i?.28:.12} strokeDasharray={active===i?"1 1":undefined} className={active===i?"gkb-beam":""}/>)}
+            {points.map((p,i)=><line key={i} data-orbit-line={i} x1="50" y1="50" x2={p.x} y2={p.y} stroke={active===i?"#f6d889":"#a6d6bd"} strokeOpacity={active===i?1:.17} strokeWidth={active===i?.28:.12} strokeDasharray={active===i?"1 1":undefined} className={active===i?"gkb-beam":""}/>)}
           </svg>
           <div className="relative mx-auto mb-8 size-[170px] min-[900px]:absolute min-[900px]:left-1/2 min-[900px]:top-1/2 min-[900px]:-translate-x-1/2 min-[900px]:-translate-y-1/2 min-[900px]:size-[230px]">
             <div className="gkb-ring absolute -inset-3 rounded-full border border-dashed border-[#d6b86b]/60"/>
@@ -67,7 +94,7 @@ export function Products() {
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 min-[900px]:block">
             {guides.map((g,i)=>(
-              <a key={g.slug} href={url(g)} onMouseEnter={()=>setActive(i)} onMouseLeave={()=>setActive(null)} onFocus={()=>setActive(i)} onBlur={()=>setActive(null)}
+              <a key={g.slug} data-orbit-node={i} href={url(g)} onMouseEnter={()=>setActive(i)} onMouseLeave={()=>setActive(null)} onFocus={()=>setActive(i)} onBlur={()=>setActive(null)}
                 style={{"--entry-x":i%2===0?"60px":"-60px", "--node-x":points[i].x+"%", "--node-y":points[i].y+"%", animationDelay:i*65+"ms"} as React.CSSProperties}
                 className="gkb-node group flex flex-col items-center justify-center gap-2 min-h-[145px] rounded-2xl focus-visible:outline-2 focus-visible:outline-[#f3d38b] hover:text-[#f3d38b] min-[900px]:absolute min-[900px]:left-[var(--node-x)] min-[900px]:top-[var(--node-y)] min-[900px]:-translate-x-1/2 min-[900px]:-translate-y-1/2 min-[900px]:w-[170px]">
                 <div className="gkb-planet rounded-full size-[96px] md:size-[112px] bg-[#e8f5ec] p-2 shadow-[0_8px_30px_#001a17aa] border border-[#d6b86b]/70 group-hover:scale-110 group-hover:shadow-[0_0_32px_#d6b86b66] transition-all duration-500" style={{animationDelay:i*.37+"s"}}>

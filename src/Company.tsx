@@ -32,16 +32,15 @@ function WhatsApp({ size = 22 }: { size?: number }) {
     </svg>
   );
 }
-import { ArrowDown, Smartphone } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 export function About() {
   return (
-    <section className="wrap section-pad split" id="about">
+    <section className="wrap section-pad split overflow-hidden" id="about">
+      <style>{`@keyframes gkb-phone-float{50%{transform:translateY(-12px) rotate(-2deg)}} @keyframes gkb-app-orbit{to{transform:rotate(360deg)}} @keyframes gkb-app-counter{to{transform:rotate(-360deg)}} .gkb-phone{animation:gkb-phone-float 6s ease-in-out infinite} .gkb-app-orbit{animation:gkb-app-orbit 22s linear infinite} .gkb-app-coin{animation:gkb-app-counter 22s linear infinite} @media(prefers-reduced-motion:reduce){.gkb-phone,.gkb-app-orbit,.gkb-app-coin{animation:none}}`}</style>
       <div>
         <div className="label">About GKB Capital</div>
         <h2>
-          Based in Lucknow.
-          <br />
-          Serving investors since 2010.
+          Local roots. A broader financial vision.
         </h2>
         <p>
           We help individuals and businesses compare investment options, set up
@@ -49,15 +48,19 @@ export function About() {
           team about your timeline, how much risk you can take and when you’ll
           need access to your money.
         </p>
+        <div className="mb-6 border-l-2 border-[#b5d9c6] pl-5"><strong className="block text-5xl text-[#087e5a] tracking-tight">2010</strong><span className="text-sm text-[#52675e]">Where our journey began · Lucknow</span></div>
         <a href="#contact" className="primary">
           Talk to our team <ArrowDown size={20} strokeWidth={1.8} />
         </a>
       </div>
-      <div className="rounded-3xl bg-[#eef9f3] p-[10%] max-[741px]:p-6 [&_a]:font-extrabold [&_svg]:bg-white">
-        <Smartphone size={20} strokeWidth={1.8} className="tile-icon" />
-        <h3>GKB Capital on mobile</h3>
+      <div className="relative text-center py-6 [&_a]:font-extrabold">
+        <div className="relative mx-auto h-[340px] max-w-[460px] isolate">
+<div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,#b6e3ce_0%,#eaf7ef_42%,transparent_72%)]"/>
+<div className="gkb-app-orbit absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-[260px] rounded-full border border-[#c4a55b]/40"><div className="gkb-app-coin absolute -top-5 left-1/2 size-14 rounded-full border-4 border-[#e9cc83] bg-gradient-to-br from-[#fff1ba] to-[#a67a2e] shadow-lg grid place-items-center text-2xl font-bold text-[#76521b]">₹</div><div className="gkb-app-coin absolute bottom-2 left-0 size-12 rounded-full border-4 border-[#e9cc83] bg-gradient-to-br from-[#fff1ba] to-[#a67a2e] shadow-lg grid place-items-center text-xl font-bold text-[#76521b]">₹</div></div>
+<div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"><div className="gkb-phone w-[158px] h-[300px] rounded-[29px] border-[6px] border-[#123b30] bg-white shadow-[15px_25px_45px_#164c3a45] overflow-hidden text-left"><div className="bg-[#075c43] text-white px-3 pt-6 pb-4"><div className="text-[10px] tracking-widest">GKB CAPITAL</div><div className="mt-4 text-lg font-bold">Your portfolio</div><div className="text-[10px] opacity-80">Investments at a glance</div></div><div className="p-3"><div className="text-[10px] font-bold text-[#087e5a]">Portfolio overview</div><svg viewBox="0 0 120 55" className="w-full mt-3" aria-hidden="true"><path d="M0 48 L20 37 L38 42 L58 25 L78 30 L98 12 L120 5 V55 H0Z" fill="#d9f3e5"/><path d="M0 48 L20 37 L38 42 L58 25 L78 30 L98 12 L120 5" fill="none" stroke="#087e5a" strokeWidth="2"/></svg><div className="mt-3 grid gap-2 text-[10px] font-bold"><span className="rounded-md bg-[#edf8f2] p-2">Explore mutual funds</span><span className="rounded-md bg-[#edf8f2] p-2">Track investments</span></div></div></div></div><span className="absolute bottom-0 right-2 text-[10px] text-[#52675e]">Illustrative app preview</span></div>
+        <h3>Your investments. Wherever you go.</h3>
         <p>Browse mutual funds, invest and track your portfolio in the app.</p>
-        <div className="flex flex-wrap gap-3 mt-5">
+        <div className="flex flex-wrap justify-center gap-3 mt-5">
           {[
             ["Google Play","https://play.google.com/store/apps/details?id=com.gkbcapital.gkbcapital","GET IT ON"],
             ["App Store","https://apps.apple.com/app/gkb-capital/id6769322393","Download on the"]

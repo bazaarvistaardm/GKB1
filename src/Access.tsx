@@ -1,3 +1,4 @@
+import logo from "./logo.webp";
 import { useEffect, useState } from "react";
 import {
   Menu,
@@ -120,15 +121,17 @@ export function Header({ show, detail }: Props & { detail: boolean }) {
       <header className="sticky top-0 bg-white/95 backdrop-blur-lg border-b border-line z-10">
         <div className="wrap flex items-center h-[84px] max-[741px]:h-[68px] justify-between text-[14px] font-bold">
           <a
-            className="text-[26px] tracking-[-1.4px] gap-1.5 font-extrabold [&_span]:font-semibold [&_span]:text-pine [&_svg]:text-pine max-[741px]:text-[20px] max-[741px]:gap-[3px] max-[741px]:[&_svg]:w-[31px] max-[366px]:text-[18px]"
+            className="shrink-0"
             href={detail ? "../" : "./"}
             aria-label="GKB Capital home"
           >
-            <svg width="44" height="44" viewBox="0 0 44 44" fill="currentColor">
-              <path d="M2 21l10-6v21L2 42zm14-9 10-6v30l-10 6zM30 4l10-4v36l-10 6z" />
-              <path d="M1 35L41 9v6L1 41z" fill="white" />
-            </svg>
-            GKB <span>Capital</span>
+            <img
+              src={logo}
+              alt="GKB Capital – AMFI Registered Mutual Fund Distributor"
+              width={254}
+              height={75}
+              className="block w-[210px] max-[1101px]:w-[182px] max-[741px]:w-[154px] max-[366px]:w-[130px] h-auto"
+            />
           </a>
 
           <nav

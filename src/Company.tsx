@@ -1,3 +1,4 @@
+import logo from "./logo.webp";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { guides } from "./guides";
 import qr from "./whatsapp.jpeg";
@@ -77,6 +78,16 @@ export function Footer({ detail }: { detail: boolean }) {
       <div className="wrap pt-14 pb-28">
         <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-[1fr_1.1fr_1.35fr_.9fr] text-sm leading-6 [&_h3]:text-lg [&_h3]:text-[#abedcc]">
           <div>
+            <a href={root} aria-label="GKB Capital home" className="mb-5">
+              <img
+                src={logo}
+                width={254}
+                height={75}
+                alt="GKB Capital – AMFI Registered Mutual Fund Distributor"
+                className="w-[220px] h-auto rounded-md"
+                loading="lazy"
+              />
+            </a>
             <h3>Quick links</h3>
             <div className="grid gap-2 justify-items-start">
               <a href={root}>Home</a>

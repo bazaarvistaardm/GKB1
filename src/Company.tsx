@@ -57,13 +57,17 @@ export function About() {
         <Smartphone size={20} strokeWidth={1.8} className="tile-icon" />
         <h3>GKB Capital on mobile</h3>
         <p>Browse mutual funds, invest and track your portfolio in the app.</p>
-        <a href="https://play.google.com/store/apps/details?id=com.gkbcapital.gkbcapital">
-          Google Play ↗
-        </a>
-        &nbsp;
-        <a href="https://apps.apple.com/app/gkb-capital/id6769322393">
-          App Store ↗
-        </a>
+        <div className="flex flex-wrap gap-3 mt-5">
+          {[
+            ["Google Play","https://play.google.com/store/apps/details?id=com.gkbcapital.gkbcapital","GET IT ON"],
+            ["App Store","https://apps.apple.com/app/gkb-capital/id6769322393","Download on the"]
+          ].map(([name,href,caption],i)=>(
+            <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-3 min-h-[56px] px-5 py-3 rounded-xl bg-[#087e5a] !text-white border border-[#087e5a] shadow-md hover:bg-[#06583f] hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#087e5a] transition-all">
+              {i===0 ? <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" className="!bg-transparent"><path fill="#fff" d="M4 3v18l10-9z"/><path fill="#b7efd2" d="m5 2 13 7-3 3z"/><path fill="#e8c66d" d="m5 22 13-7-3-3z"/><path fill="#fff" d="m16 12 3-2 3 2-3 2z"/></svg> : <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" className="!bg-transparent" fill="currentColor"><path d="M17.1 12.2c0-2 1.7-3 1.8-3.1-1-1.5-2.6-1.7-3.2-1.7-1.4-.2-2.7.8-3.4.8-.7 0-1.8-.8-3-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.7 1.1 8.9.8 1.1 1.6 2.2 2.8 2.1 1.1 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.7-2.1c.9-1.2 1.2-2.4 1.2-2.5-.1 0-2.3-.9-2.3-3.8ZM14.8 5.9c.6-.8 1.1-1.9 1-3-.9 0-2 .6-2.7 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3Z"/></svg>}
+              <span className="flex flex-col items-start leading-tight"><span className="text-[10px] font-medium opacity-90">{caption}</span><span className="text-base font-bold">{name}</span></span>
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   );

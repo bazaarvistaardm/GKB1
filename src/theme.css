@@ -217,3 +217,29 @@ header { background: linear-gradient(180deg,#fff 0%,#f5faff 100%); box-shadow: 0
 #tools, #about { background-image: radial-gradient(ellipse at 85% 20%,#e4f2fc80,transparent 60%); }
 #tools .rounded-3xl, #example, dialog { background-image: linear-gradient(145deg,#fff,#f1f7fc); box-shadow: inset 0 1px 0 #fff,0 12px 32px #153e6010; }
 footer { background-image: radial-gradient(ellipse at 15% 0%,#347eaf35,transparent 58%),linear-gradient(155deg,#153e60,#081f33 80%); }
+
+/* Premium CTA finish: crisp sapphire enamel, restrained metallic edge. */
+.primary, #about a[target="_blank"] {
+  border: 1px solid #28658f;
+  border-radius: 10px;
+  background-image: linear-gradient(180deg,#ffffff32 0%,#ffffff08 48%,#071e3829 100%),linear-gradient(115deg,#3278a9 0%,#174e77 65%,#123d60 100%);
+  box-shadow: inset 0 1px 0 #ffffff65,inset 0 -1px 0 #061b3040,0 4px 8px #153e6018,0 9px 20px #153e6014;
+  color: #fff;
+  font-weight: 750;
+}
+.primary:hover, #about a[target="_blank"]:hover {
+  background-image: linear-gradient(180deg,#ffffff38,transparent 60%),linear-gradient(115deg,#387faf,#123d60);
+  box-shadow: inset 0 1px 0 #ffffff70,0 6px 18px #153e6030;
+  color: #fff;
+}
+.primary:active, #about a[target="_blank"]:active { box-shadow: inset 0 2px 5px #061b3040; }
+.primary:focus-visible, .secondary:focus-visible, #about a[target="_blank"]:focus-visible { outline: 2px solid #347eaf; outline-offset: 4px; }
+.secondary {
+  border-radius: 10px;
+  border-color: #b1c9dc;
+  background-image: linear-gradient(180deg,#fff,#edf5fb);
+  box-shadow: inset 0 1px 0 #fff,0 3px 9px #153e600c;
+}
+.secondary:hover { border-color:#347eaf; background-image:linear-gradient(180deg,#fff,#e2eff9); }
+.primary svg, .secondary svg { stroke-width:1.7; }
+@media(max-width:740px) { .primary,.secondary,#about a[target="_blank"] { min-height:44px; } }

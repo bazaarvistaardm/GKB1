@@ -98,3 +98,44 @@
     opacity: 0;
   }
 }
+
+/* Mobile layout refinements; desktop and animation keyframes remain unchanged. */
+@media (max-width: 899px) {
+  .gkb-orbit-stage { max-width: 640px; }
+  .gkb-orbit-stage .gkb-node { min-width: 0; min-height: 132px; padding: 8px 4px; }
+  .gkb-orbit-stage .gkb-upright { max-width: 100%; }
+  .gkb-orbit-stage .gkb-node span { overflow-wrap: anywhere; }
+}
+@media (max-width: 740px) {
+  html { scroll-padding-top: 76px; }
+  .wrap { width: calc(100% - 32px); }
+  .section-pad { padding-block: 44px; }
+  .split > *, .wrap > .grid > *, #tools .grid > * { min-width: 0; }
+  h2 { font-size: clamp(27px, 7.5vw, 38px); margin-bottom: 22px; }
+  p { font-size: 15px; overflow-wrap: anywhere; }
+  header #nav { max-height: calc(100dvh - 112px); overflow-y: auto; overscroll-behavior: contain; }
+  header #nav > :is(a,button) { min-height: 44px; }
+  header #toggle { min-width: 44px; min-height: 44px; justify-content: center; }
+  .shortcuts > * { min-height: 48px; min-width: 0; }
+  #tools #tabs button { min-height: 44px; flex: 1 1 auto; justify-content: center; }
+  #tools input[type=range], #example input[type=range] { min-height: 32px; }
+  #tools #total, #tools #paid, #tools #gain, #example strong { overflow-wrap: anywhere; }
+  #tools label, #example label { flex-wrap: wrap; }
+  #about .gkb-app-orbit { max-width: 85%; }
+  #about a[target="_blank"] { flex: 1 1 140px; max-width: 220px; padding-inline: 12px; }
+  footer .wrap { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
+  footer address, footer .grid > div { min-width: 0; overflow-wrap: anywhere; }
+  footer address a { max-width: 100%; overflow-wrap: anywhere; }
+  footer nav[aria-label="Legal and investor resources"] > div { justify-content: center; gap: 4px 0; }
+  footer nav[aria-label="Legal and investor resources"] a { min-height: 40px; border: 0; padding-inline: 9px; text-align: center; }
+  footer section[aria-label="Important disclosures and risk disclaimer"] p { font-size: 13px !important; line-height: 1.7; }
+  footer section[aria-label="Important disclosures and risk disclaimer"] p:first-of-type { font-size: 14px !important; }
+  footer section[aria-label="Important disclosures and risk disclaimer"] a { display: inline; }
+  footer .fixed { padding-inline: 16px; }
+}
+@media (max-width: 380px) {
+  .wrap { width: calc(100% - 24px); }
+  .gkb-orbit-stage .gkb-planet { width: 82px; height: 82px; }
+  header .primary { font-size: 11px; padding-inline: 7px; }
+  #tools .rounded-3xl { padding: 18px; }
+}

@@ -2,8 +2,8 @@ import logo from "./logo.webp";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { guides } from "./guides";
 import qr from "./whatsapp-direct.svg";
-const chat = "https://wa.me/919005800020";
-const scan = chat;
+const chat = "https://wa.me/919005800020?text=" + encodeURIComponent("Hello GKB Capital, I would like to explore your investment services. Please guide me further.");
+const scan = "https://wa.me/919005800020";
 const phone = "tel:+919005800020";
 const socials = [
   ["Facebook", "https://www.facebook.com/gkbcapital/"],

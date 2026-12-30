@@ -21,35 +21,116 @@ function url(guide: Guide) {
 }
 
 export function Products() {
+  const grid = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const element = grid.current;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!element || reduced.matches || !("IntersectionObserver" in window))
+      return;
+    const cards = Array.from(element.querySelectorAll<HTMLAnchorElement>("a"));
+    const animations: Animation[] = [];
+    function reveal(card: HTMLAnchorElement, animate: boolean) {
+      if (card.dataset.reveal !== "pending") return;
+      delete card.dataset.reveal;
+      observer.unobserve(card);
+      if (!animate || reduced.matches) return;
+      const index = cards.indexOf(card);
+      const columns = getComputedStyle(element!).gridTemplateColumns.split(
+        " ",
+      ).length;
+      const row = Math.floor(index / columns);
+      const column = index % columns;
+      // Alternate within each row and reverse the starting side on the next row.
+      const direction = (column + row) % 2 === 0 ? 1 : -1;
+      const distance = columns === 2 ? 40 : 84;
+      animations.push(
+        card.animate(
+          [
+            {
+              opacity: 0,
+              transform: "translateX(" + direction * distance + "px)",
+            },
+            { opacity: 1, transform: "translateX(0)" },
+          ],
+          {
+            duration: 720,
+            delay: column * 65,
+            easing: "cubic-bezier(.22,1,.36,1)",
+            fill: "backwards",
+          },
+        ),
+      );
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting)
+            reveal(entry.target as HTMLAnchorElement, true);
+        }
+      },
+      { threshold: 0.15 },
+    );
+    function onFocus(event: FocusEvent) {
+      const card = (event.target as HTMLElement).closest<HTMLAnchorElement>(
+        "a",
+      );
+      if (card) {
+        reveal(card, false);
+        card.getAnimations().forEach((animation) => animation.finish());
+      }
+    }
+    function onMotionChange() {
+      if (reduced.matches) {
+        cards.forEach((card) => reveal(card, false));
+        animations.forEach((animation) => animation.cancel());
+      }
+    }
+    cards.forEach((card) => {
+      card.dataset.reveal = "pending";
+      observer.observe(card);
+    });
+    element.addEventListener("focusin", onFocus);
+    reduced.addEventListener("change", onMotionChange);
+    return () => {
+      observer.disconnect();
+      element.removeEventListener("focusin", onFocus);
+      reduced.removeEventListener("change", onMotionChange);
+      cards.forEach((card) => delete card.dataset.reveal);
+      animations.forEach((animation) => animation.cancel());
+    };
+  }, []);
   return (
-    <section id="products" className="wrap section-pad">
-      <div className="label">Our products</div>
-      <h2>Ways to invest and protect</h2>
-      <div
-        id="cards"
-        className="grid grid-cols-2 min-[741px]:grid-cols-3 min-[1101px]:grid-cols-5 gap-3 md:gap-5"
-      >
-        {guides.map((g) => (
-          <a
-            href={url(g)}
-            key={g.slug}
-            className="group relative flex-col items-start justify-between rounded-3xl border border-line bg-linear-to-b from-[#f0faf5] to-white px-4 py-5 md:p-6 font-extrabold text-sm md:text-base hover:-translate-y-1 hover:shadow-lg hover:shadow-emerald-900/5"
-          >
-            <ArrowUpRight
-              size={19}
-              className="absolute top-4 right-4 text-pine"
-            />
-            <img
-              src={picture(g)}
-              width={110}
-              height={110}
-              loading="lazy"
-              alt=""
-              className="mix-blend-multiply size-20 md:size-26 mb-3 transition-transform duration-500 group-hover:scale-105"
-            />
-            {g.name}
-          </a>
-        ))}
+    <section id="products" className="section-pad overflow-x-clip">
+      <div className="wrap">
+        <div className="label">Our products</div>
+        <h2>Ways to invest and protect</h2>
+        <div
+          id="cards"
+          ref={grid}
+          className="grid grid-cols-2 min-[741px]:grid-cols-3 min-[1101px]:grid-cols-5 gap-3 md:gap-5"
+        >
+          {guides.map((g) => (
+            <a
+              href={url(g)}
+              key={g.slug}
+              className="group relative flex-col items-start justify-between rounded-3xl border border-line bg-linear-to-b from-[#f0faf5] to-white px-4 py-5 md:p-6 font-extrabold text-sm md:text-base hover:-translate-y-1 hover:shadow-lg hover:shadow-emerald-900/5"
+            >
+              <ArrowUpRight
+                size={19}
+                className="absolute top-4 right-4 text-pine"
+              />
+              <img
+                src={picture(g)}
+                width={110}
+                height={110}
+                loading="lazy"
+                alt=""
+                className="mix-blend-multiply size-20 md:size-26 mb-3 transition-transform duration-500 group-hover:scale-105"
+              />
+              {g.name}
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   );

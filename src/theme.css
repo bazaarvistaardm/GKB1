@@ -90,3 +90,11 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Keep unentered cards invisible until observed; keyboard focus and reduced
+   motion always provide immediate, stable access. */
+@media (prefers-reduced-motion: no-preference) {
+  #cards a[data-reveal="pending"]:not(:focus-within) {
+    opacity: 0;
+  }
+}

@@ -2,9 +2,9 @@ import { ArrowUpRight, BadgeCheck, Calculator } from "lucide-react";
 import growth from "./growth.webp";
 export function Hero({ onSip }: { onSip: () => void }) {
   return (
-    <section className="relative overflow-hidden pt-9 pb-[92px] max-[741px]:pt-[42px] max-[741px]:pb-[55px] bg-[radial-gradient(ellipse_at_80%_70%,#c9f3dd,transparent_49%),linear-gradient(110deg,#fbfefb,#edf9f3)]">
+    <section className="relative overflow-hidden pt-9 pb-[92px] max-[741px]:pt-[42px] max-[741px]:pb-[55px] bg-[radial-gradient(ellipse_at_80%_70%,#c9e4f5,transparent_49%),linear-gradient(110deg,#fbfdff,#edf5fb)]">
       <svg
-        className="absolute bottom-0 w-full h-[76%] fill-none stroke-[#218d692c] [mask-image:linear-gradient(transparent,#000)]"
+        className="absolute bottom-0 w-full h-[76%] fill-none stroke-[#3689bc2c] [mask-image:linear-gradient(transparent,#000)]"
         strokeWidth={0.85}
         viewBox="0 0 1440 500"
         preserveAspectRatio="none"
@@ -19,7 +19,7 @@ export function Hero({ onSip }: { onSip: () => void }) {
       </svg>
       <div className="wrap relative min-h-[clamp(485px,39vw,600px)] flex items-center max-[741px]:block">
         <div className="relative z-1 w-[56%] max-[971px]:w-[58%] max-[741px]:w-full max-[741px]:text-center">
-          <div className="flex items-center gap-2 text-pine font-[750] text-[13px] rounded-full bg-[#e2f6eb] border border-[#c5ead7] w-fit py-1.5 px-3.5 max-[741px]:mx-auto max-[741px]:text-[11px]">
+          <div className="flex items-center gap-2 text-pine font-[750] text-[13px] rounded-full bg-[#e2eff9] border border-[#c5dff0] w-fit py-1.5 px-3.5 max-[741px]:mx-auto max-[741px]:text-[11px]">
             <BadgeCheck size={20} />
             AMFI Registered Mutual Fund Distributor
           </div>

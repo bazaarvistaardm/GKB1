@@ -1,3 +1,36 @@
+import { Phone, Mail, MapPin } from "lucide-react";
+import { guides } from "./guides";
+import qr from "./whatsapp.jpeg";
+const chat = "https://wa.aisensy.com/aablom";
+const scan = "https://wa.aisensy.com/aabj2q";
+const phone = "tel:+919005800020";
+const socials = [
+  ["Facebook", "https://www.facebook.com/gkbcapital/"],
+  ["X", "https://x.com/InderSBagga"],
+  ["Instagram", "https://www.instagram.com/gkbcapital"],
+  [
+    "LinkedIn",
+    "https://www.linkedin.com/in/inder-singh-ba513b32?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+  ],
+  ["Pinterest", "https://pin.it/4O4TUhQcd"],
+];
+function WhatsApp({ size = 22 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path
+        fillRule="evenodd"
+        d="M12 1a11 11 0 0 0-9.6 16.3L1 23l5.8-1.4A11 11 0 1 0 12 1Zm0 2a9 9 0 1 1-4.9 16.55l-3.4.85.85-3.35A9 9 0 0 1 12 3Z"
+      />
+      <path d="M8.2 6.5c-.6 0-1.9 1.3-1.9 2.9 0 3.1 4.7 8.1 8.8 8.1 1.4 0 2.6-1 2.7-2.5 0-.4-2.7-1.7-3-1.6l-1.3 1.5a8 8 0 0 1-4.2-4l1.1-1.5-1.3-2.9Z" />
+    </svg>
+  );
+}
 import { ArrowDown, Smartphone } from "lucide-react";
 export function About() {
   return (
@@ -34,29 +67,92 @@ export function About() {
     </section>
   );
 }
-export function Footer() {
+export function Footer({ detail }: { detail: boolean }) {
+  const root = detail ? "../" : "./";
   return (
     <footer
       className="bg-[#092e27] text-white [&_a:hover]:text-[#84edbc] [&_small]:text-[#bdd8cf] [&_h3]:mt-0 [&_h3]:mb-2.5"
       id="contact"
     >
-      <div className="wrap py-[52px]">
-        <div className="split">
+      <div className="wrap pt-14 pb-28">
+        <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-[1fr_1.1fr_1.35fr_.9fr] text-sm leading-6 [&_h3]:text-lg [&_h3]:text-[#abedcc]">
           <div>
-            <h2>Get in touch</h2>
-            <a href="tel:+919005800020">+91 90058 00020</a> ·
-            <a href="https://wa.me/919005800020">WhatsApp ↗</a>
-            <br />
-            <a href="mailto:support@gkbcapital.in">support@gkbcapital.in</a>
+            <h3>Quick links</h3>
+            <div className="grid gap-2 justify-items-start">
+              <a href={root}>Home</a>
+              <a href={root + "#about"}>About us</a>
+              <a href={root + "#products"}>Products</a>
+              <a href="https://gkbcapital.in/kyc/">KYC</a>
+              <a href="#contact">Contact us</a>
+            </div>
+            <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs mt-5 text-[#abedcc]">
+              {socials.map(([name, url]) => (
+                <a key={name} href={url} target="_blank" rel="noopener">
+                  {name}
+                </a>
+              ))}
+            </div>
           </div>
           <div>
-            <h3>GKB Capital Pvt Ltd</h3>
-            Shop B-16, 551 Jha/171, Guru Ram Das Complex,
-            <br />
-            Ram Nagar, Alambagh, Lucknow 226005
-            <br />
-            AMFI Registered Mutual Fund Distributor · ARN 356075
+            <h3>Products</h3>
+            <div className="grid gap-1.5 justify-items-start">
+              {guides.map((g) => (
+                <a key={g.slug} href={root + g.slug + "/"}>
+                  {g.name}
+                </a>
+              ))}
+            </div>
           </div>
+          <div>
+            <h3>Contact us</h3>
+            <address className="not-italic grid gap-4 justify-items-start">
+              <div className="flex gap-2">
+                <MapPin size={17} className="mt-1" />
+                Shop No. B-16, 551 Jha/171
+                <br />
+                Guru Ram Das Complex,
+                <br />
+                Ram Nagar Alambagh,
+                <br />
+                Lucknow - 226005
+              </div>
+              <a href={phone}>
+                <Phone size={17} />
+                +91-9005800020
+              </a>
+              <a
+                href={chat}
+                target="_blank"
+                rel="noopener"
+                aria-label="WhatsApp +91-9005800020"
+              >
+                <WhatsApp size={17} />
+                +91-9005800020
+              </a>
+              <a href="mailto:support@gkbcapital.in">
+                <Mail size={17} />
+                support@gkbcapital.in
+              </a>
+            </address>
+          </div>
+          <div>
+            <h3>Scan for WhatsApp</h3>
+            <a href={scan} target="_blank" rel="noopener">
+              <img
+                src={qr}
+                width="176"
+                height="176"
+                alt="Open GKB Capital on WhatsApp"
+                loading="lazy"
+                className="rounded-xl bg-white p-2"
+              />
+            </a>
+          </div>
+        </div>
+        <div className="text-center mt-10 font-bold">
+          AMFI Registered Mutual Fund Distributor
+          <br />
+          ARN No. 356075
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 mt-9 mb-5 border-t border-white/20 pt-6 text-[14px]">
           <a href="https://gkbcapital.in/learning-center/">Learning Center</a>
@@ -83,6 +179,28 @@ export function Footer() {
           performance may not continue. Review exit loads and total expense
           ratios before investing.
         </small>
+        <small className="mt-5">
+          © {new Date().getFullYear()} GKB Capital Pvt Ltd
+        </small>
+      </div>
+      <div className="fixed inset-x-0 bottom-[max(16px,env(safe-area-inset-bottom))] px-4 md:px-7 flex justify-between z-20 pointer-events-none text-white font-bold text-sm [&_a]:pointer-events-auto [&_a]:rounded-full [&_a]:shadow-lg [&_a]:hover:text-white [&_a]:hover:-translate-y-1">
+        <a
+          href={phone}
+          aria-label="Call GKB Capital"
+          className="size-12 justify-center bg-pine border border-white/40"
+        >
+          <Phone size={21} fill="currentColor" />
+        </a>
+        <a
+          href={chat}
+          target="_blank"
+          rel="noopener"
+          aria-label="Chat with us on WhatsApp"
+          className="bg-[#098548] px-4 max-sm:px-3 border border-white/40"
+        >
+          <WhatsApp />
+          <span className="max-sm:sr-only">Chat with us</span>
+        </a>
       </div>
     </footer>
   );

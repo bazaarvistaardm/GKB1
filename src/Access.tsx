@@ -96,73 +96,95 @@ export function Header({ show, detail }: Props & { detail: boolean }) {
     </a>
   );
   return (
-    <header className="sticky top-0 bg-white/95 backdrop-blur-lg border-b border-line z-10">
-      <div className="wrap flex items-center h-[84px] max-[741px]:h-[68px] justify-between text-[14px] font-bold">
-        <a
-          className="text-[26px] tracking-[-1.4px] gap-1.5 font-extrabold [&_span]:font-semibold [&_span]:text-pine [&_svg]:text-pine max-[741px]:text-[20px] max-[741px]:gap-[3px] max-[741px]:[&_svg]:w-[31px] max-[366px]:text-[18px]"
-          href={detail ? "../" : "./"}
-          aria-label="GKB Capital home"
+    <>
+      <div className="bg-[#07392f] text-white">
+        <div
+          role="group"
+          aria-label="Investor shortcuts"
+          className="wrap flex justify-end max-sm:justify-between items-stretch text-[13px] max-sm:text-[11px] font-bold [&>*]:justify-center [&>*]:text-center [&>*]:px-5 max-sm:[&>*]:px-1 [&>*]:min-h-11 [&>*]:leading-tight [&>*]:hover:bg-white/15 [&>*]:hover:text-white"
         >
-          <svg width="44" height="44" viewBox="0 0 44 44" fill="currentColor">
-            <path d="M2 21l10-6v21L2 42zm14-9 10-6v30l-10 6zM30 4l10-4v36l-10 6z" />
-            <path d="M1 35L41 9v6L1 41z" fill="white" />
-          </svg>
-          GKB <span>Capital</span>
-        </a>
+          <button className="gap-1" onClick={() => show(menus.bonds)}>
+            Bonds Login <ChevronDown size={14} />
+          </button>
+          <a
+            className="bg-pine"
+            href={menus.loan[1][1]}
+            target="_blank"
+            rel="noopener"
+          >
+            Loan Against Mutual Funds
+          </a>
+          <a href={menus.funds[1][1]}>Mutual Funds Login</a>
+        </div>
+      </div>
+      <header className="sticky top-0 bg-white/95 backdrop-blur-lg border-b border-line z-10">
+        <div className="wrap flex items-center h-[84px] max-[741px]:h-[68px] justify-between text-[14px] font-bold">
+          <a
+            className="text-[26px] tracking-[-1.4px] gap-1.5 font-extrabold [&_span]:font-semibold [&_span]:text-pine [&_svg]:text-pine max-[741px]:text-[20px] max-[741px]:gap-[3px] max-[741px]:[&_svg]:w-[31px] max-[366px]:text-[18px]"
+            href={detail ? "../" : "./"}
+            aria-label="GKB Capital home"
+          >
+            <svg width="44" height="44" viewBox="0 0 44 44" fill="currentColor">
+              <path d="M2 21l10-6v21L2 42zm14-9 10-6v30l-10 6zM30 4l10-4v36l-10 6z" />
+              <path d="M1 35L41 9v6L1 41z" fill="white" />
+            </svg>
+            GKB <span>Capital</span>
+          </a>
 
-        <nav
-          id="nav"
-          className={
-            "items-center gap-[clamp(14px,2.2vw,40px)] min-[971px]:flex " +
-            (open
-              ? "max-[971px]:absolute max-[971px]:top-full max-[971px]:left-0 max-[971px]:w-full max-[971px]:bg-white max-[971px]:grid max-[971px]:py-6 max-[971px]:px-[5%] max-[971px]:shadow-xl"
-              : "max-[971px]:hidden")
-          }
-        >
-          {link("home", "Home")}
-          {link("about", "About us")}
-          {link("products", "Products")}
-          <button
-            className="gap-1"
-            onClick={() =>
-              show(
-                detail
-                  ? [
-                      menus.investor[0],
-                      ["Investment calculator", "../#tools"],
-                      menus.investor[2],
-                      menus.investor[3],
-                    ]
-                  : menus.investor,
-              )
+          <nav
+            id="nav"
+            className={
+              "items-center gap-[clamp(14px,2.2vw,40px)] min-[971px]:flex " +
+              (open
+                ? "max-[971px]:absolute max-[971px]:top-full max-[971px]:left-0 max-[971px]:w-full max-[971px]:bg-white max-[971px]:grid max-[971px]:py-6 max-[971px]:px-[5%] max-[971px]:shadow-xl"
+                : "max-[971px]:hidden")
             }
           >
-            Investor Zone <ChevronDown size={15} />
+            {link("home", "Home")}
+            {link("about", "About us")}
+            {link("products", "Products")}
+            <button
+              className="gap-1"
+              onClick={() =>
+                show(
+                  detail
+                    ? [
+                        menus.investor[0],
+                        ["Investment calculator", "../#tools"],
+                        menus.investor[2],
+                        menus.investor[3],
+                      ]
+                    : menus.investor,
+                )
+              }
+            >
+              Investor Zone <ChevronDown size={15} />
+            </button>
+            <a href="https://gkbcapital.in/kyc/">KYC</a>
+            {link("contact", "Contact")}
+          </nav>
+          <button
+            className="primary py-[13px] px-[19px] text-[14px] max-[971px]:ml-auto max-[741px]:text-[12px] max-[741px]:p-2.5 max-[741px]:gap-1"
+            onClick={() => show(menus.login)}
+          >
+            <UserRound size={20} className="max-[741px]:hidden" />
+            Investor Login <ChevronDown size={15} />
           </button>
-          <a href="https://gkbcapital.in/kyc/">KYC</a>
-          {link("contact", "Contact")}
-        </nav>
-        <button
-          className="primary py-[13px] px-[19px] text-[14px] max-[971px]:ml-auto max-[741px]:text-[12px] max-[741px]:p-2.5 max-[741px]:gap-1"
-          onClick={() => show(menus.login)}
-        >
-          <UserRound size={20} className="max-[741px]:hidden" />
-          Investor Login <ChevronDown size={15} />
-        </button>
-        <button
-          id="toggle"
-          aria-label="Menu"
-          aria-controls="nav"
-          aria-expanded={open}
-          className="min-[971px]:hidden ml-3.5"
-          onClick={(e) => {
-            e.stopPropagation();
-            setOpen(!open);
-          }}
-        >
-          <Menu size={20} />
-        </button>
-      </div>
-    </header>
+          <button
+            id="toggle"
+            aria-label="Menu"
+            aria-controls="nav"
+            aria-expanded={open}
+            className="min-[971px]:hidden ml-3.5"
+            onClick={(e) => {
+              e.stopPropagation();
+              setOpen(!open);
+            }}
+          >
+            <Menu size={20} />
+          </button>
+        </div>
+      </header>
+    </>
   );
 }

@@ -50,7 +50,7 @@ function App() {
           </>
         )}
       </main>
-      <Footer />
+      <Footer detail={!!guide} />
       <dialog
         ref={dialog}
         aria-labelledby="title"

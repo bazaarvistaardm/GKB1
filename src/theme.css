@@ -1,7 +1,7 @@
 @import "tailwindcss" source("./");
 @theme {
-  --color-pine: #007953;
-  --color-line: #dce9e4;
+  --color-pine: #24648f;
+  --color-line: #dce8f1;
   --animate-rise: rise 0.9s ease-out;
   @keyframes rise {
     from {
@@ -21,7 +21,7 @@
     @apply scroll-smooth scroll-pt-[88px];
   }
   body {
-    @apply text-[#092f28] font-[550] leading-[1.65];
+    @apply text-[#153e60] font-[550] leading-[1.65];
     font-family: Manrope, sans-serif;
   }
   a,
@@ -32,7 +32,7 @@
     @apply shrink-0;
   }
   p {
-    @apply text-[#506760] text-[17px] max-w-[540px];
+    @apply text-[#526575] text-[17px] max-w-[540px];
   }
   small {
     @apply block font-[550] text-[smaller];
@@ -62,25 +62,25 @@
     @apply rounded-xl py-4 px-6 text-[15px] font-[750] justify-center leading-normal max-[971px]:p-3.5 max-[971px]:text-[14px];
   }
   .primary {
-    @apply bg-pine text-white shadow-[0_6px_16px_#006b4915] hover:bg-[#00593e] hover:text-white hover:-translate-y-0.5;
+    @apply bg-pine text-white shadow-[0_6px_16px_#24648f15] hover:bg-[#174e77] hover:text-white hover:-translate-y-0.5;
   }
   .secondary {
-    @apply border border-[#99bcb0] bg-white/60 hover:bg-white hover:border-pine;
+    @apply border border-[#99b9ce] bg-white/60 hover:bg-white hover:border-pine;
   }
   .tile-icon {
-    @apply size-12 bg-[#e8f8ef] text-pine p-[11px] rounded-[14px];
+    @apply size-12 bg-[#eaf3f9] text-pine p-[11px] rounded-[14px];
   }
   .shortcuts > * {
     @apply w-1/4 px-[2.2%] gap-3.5 text-left font-extrabold border-l border-line first:border-0 max-[1101px]:gap-2 max-[1101px]:px-[1.5%] max-[971px]:w-1/2 max-[971px]:px-[4%] max-[971px]:nth-3:border-0 max-[741px]:text-[13px] max-[741px]:px-[3%] max-[741px]:gap-1.5;
   }
   .shortcuts small {
-    @apply text-[#62756f] text-[13px] max-[741px]:text-[10px];
+    @apply text-[#627586] text-[13px] max-[741px]:text-[10px];
   }
   .shortcuts .tile-icon {
     @apply max-[741px]:size-8 max-[741px]:p-1.5 max-[741px]:rounded-[9px] max-[366px]:hidden;
   }
   .shortcuts svg:last-child {
-    @apply ml-auto text-[#488071] max-[741px]:hidden;
+    @apply ml-auto text-[#487b9e] max-[741px]:hidden;
   }
 }
 @media (prefers-reduced-motion: reduce) {

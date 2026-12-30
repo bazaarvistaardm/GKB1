@@ -183,16 +183,16 @@ export function Footer({ detail }: { detail: boolean }) {
             AMFI Risk Factors
           </a>
         </div>
-        <section aria-label="Important disclosures and risk disclaimer" className="border-t border-white/20 mt-6 pt-6 text-[13px] leading-relaxed text-[#d2e5df]">
-          <h3 className="text-base font-bold text-white">Important Disclosures &amp; Risk Disclaimer</h3>
-          <p className="!text-white font-semibold !text-[14px] !mb-3">Mutual Fund investments are subject to market risks, read all scheme related documents carefully.</p>
+        <section aria-label="Important disclosures and risk disclaimer" className="w-full border-t border-white/20 mt-6 pt-6 text-center text-[13px] leading-relaxed text-[#d2e5df] [&_p]:!max-w-none [&_p]:!w-full [&_p]:!mx-auto [&_p]:break-words">
+          <h3 className="text-base font-bold text-white text-center">Important Disclosures &amp; Risk Disclaimer</h3>
+          <p className="!text-white font-semibold !text-[14px] !mb-4 text-center">Mutual Fund investments are subject to market risks, read all scheme related documents carefully.</p>
           <p className="!text-[#d2e5df] !text-[13px] !mb-3">GKB Capital is an AMFI Registered Mutual Fund Distributor (ARN-356075). AMFI registration does not constitute an endorsement or guarantee of investment performance. Distribution services should not be construed as independent investment advisory services. The distributor may receive commissions from asset management companies for distribution of regular plans. Investors should review the applicable commission disclosures and understand the differences between regular and direct plans.</p>
           <p className="!text-[#d2e5df] !text-[13px] !mb-3">Past performance is not indicative of future results. Investment values and income may rise or fall, and investors may lose part or all of their invested capital. Returns are not assured or guaranteed. Please review the Scheme Information Document (SID), Statement of Additional Information (SAI), Key Information Memorandum (KIM), Riskometer, applicable expenses and exit loads before investing.</p>
           <p className="!text-[#d2e5df] !text-[13px] !mb-3">Information, calculators and illustrations on this website are for general information and educational purposes only. Illustrative projections are hypothetical, are based on assumptions and do not represent actual or guaranteed returns. Nothing on this website constitutes a personalised investment, legal or tax recommendation. Investors should consider their objectives, risk tolerance and financial circumstances and seek appropriately qualified professional advice where necessary.</p>
           <p className="!text-[#d2e5df] !text-[13px] !mb-3">Other financial products are subject to their respective issuer or provider terms, eligibility requirements and applicable regulations. Fixed deposits and bonds may involve credit, liquidity and interest-rate risks; equities, commodities and international investments may involve market and currency risks. Insurance, pension and loan products are subject to applicable policy or contractual terms. Tax treatment depends on individual circumstances and prevailing law.</p>
           <p className="!text-[#d2e5df] !text-[13px] !mb-0">For further information, please refer to our <a className="underline" href="https://gkbcapital.in/disclaimer/">Disclaimer</a>, <a className="underline" href="https://gkbcapital.in/disclosure/">Disclosures</a> and <a className="underline" href="https://gkbcapital.in/privacy-policy/">Privacy Policy</a>.</p>
         </section>
-        <small className="mt-5">
+        <small className="mt-5 block text-center">
           © {new Date().getFullYear()} GKB Capital Pvt Ltd
         </small>
       </div>
